@@ -1,0 +1,276 @@
+import json
+import re
+
+import pytest
+import yaml
+
+import benjy
+
+# Invented prose, laid out like the Gutenberg page.
+HTML = """
+<h1>SOMETHING ELSE</h1>
+<p class="pindent">Not this paragraph.</p>
+<h1 id="a">APRIL SEVENTH, 1928</h1>
+<p class="noindent">The kettle hissed on
+the stove &amp; Ada counted <span class="it">seven
+<span class="pageno" title="2" id="Page_2"></span></span>
+<span class="it">blue cups</span> aloud.</p>
+<p class="pindent">Nobody “answered” her.</p>
+<h1 id="b">JUNE SECOND, 1910</h1>
+<p class="pindent">Nor this one.</p>
+"""
+
+
+def roman(text):
+    return {"text": text, "italic": False}
+
+
+def italic(text):
+    return {"text": text, "italic": True}
+
+
+def numbered(*paragraphs):
+    return [{"number": n, "runs": runs} for n, runs in enumerate(paragraphs, start=1)]
+
+
+# Twelve paragraphs, each with one separate italic passage.
+TWELVE = numbered(
+    *[
+        [roman(f"Ada’s kettle hissed {n} times. "), italic(f"Ring bell {n} now"), roman(" she said.")]
+        for n in range(1, 13)
+    ]
+)
+
+
+@pytest.fixture(autouse=True)
+def project(tmp_path, monkeypatch):
+    def no_network(*args, **kwargs):
+        raise AssertionError("tests must stay offline")
+
+    monkeypatch.setattr(benjy.urllib.request, "urlopen", no_network)
+    monkeypatch.setattr(benjy, "PAGE", tmp_path / "data/text/page.html")
+    monkeypatch.setattr(benjy, "TEXT", tmp_path / "data/text/benjy.json")
+    monkeypatch.setattr(benjy, "TAGS", tmp_path / "data/shifts.yaml")
+    (tmp_path / "data/text").mkdir(parents=True)
+
+
+@pytest.fixture
+def tagged():
+    benjy.TEXT.write_text(json.dumps(TWELVE), "utf-8")
+    assert benjy.main(["candidates"]) == 0
+
+
+def fill(entry_id, **values):
+    """Fill in fields of one entry the way a person would, by typing after the colon."""
+    head, marker, rest = benjy.TAGS.read_text("utf-8").partition(f"- id: {entry_id}\n")
+    entry, gap, tail = rest.partition("\n- id: ")
+    for field, value in values.items():
+        entry = re.sub(rf"(?m)^  {field}:.*$", lambda _: f"  {field}: {value}", entry)
+    benjy.TAGS.write_text(head + marker + entry + gap + tail, "utf-8")
+
+
+# REQ-01, INV-1
+
+
+def test_extract_writes_numbered_paragraphs_with_italics(monkeypatch):
+    expected = numbered(
+        [
+            roman("The kettle hissed on the stove & Ada counted "),
+            italic("seven blue cups"),
+            roman(" aloud."),
+        ],
+        [roman("Nobody “answered” her.")],
+    )
+    monkeypatch.setattr(benjy, "FINGERPRINT", benjy.fingerprint(expected))
+    monkeypatch.setattr(benjy, "download", lambda: HTML.encode())
+    assert benjy.main(["extract"]) == 0
+    assert json.loads(benjy.TEXT.read_text("utf-8")) == expected
+
+    # The second run uses the cached page.
+    monkeypatch.setattr(benjy, "download", lambda: pytest.fail("downloaded twice"))
+    assert benjy.main(["extract"]) == 0
+
+
+# REQ-02
+
+
+@pytest.mark.parametrize("cached", [True, False])
+def test_changed_source_writes_nothing(cached, monkeypatch, capsys):
+    monkeypatch.setattr(benjy, "download", lambda: HTML.encode())
+    if cached:
+        benjy.PAGE.write_text(HTML, "utf-8")
+    benjy.TEXT.write_text("earlier extract", "utf-8")
+    assert benjy.main(["extract"]) == 1
+    assert "source changed" in capsys.readouterr().err
+    assert benjy.TEXT.read_text("utf-8") == "earlier extract"
+    assert benjy.PAGE.exists() == cached
+
+
+def test_fingerprint_notices_a_change_of_italics():
+    assert benjy.fingerprint(numbered([roman("tea")])) != benjy.fingerprint(numbered([italic("tea")]))
+
+
+# REQ-03, INV-2
+
+
+def test_candidates_are_ten_located_and_blank(tagged):
+    entries = yaml.safe_load(benjy.TAGS.read_text("utf-8"))
+    assert [entry["id"] for entry in entries] == [f"p{n}" for n in range(1, 11)]
+    assert entries[1] == {
+        "id": "p2",
+        "candidate": True,
+        "paragraph": 2,
+        "before": "...now she said. Ada’s kettle hissed 2 times.",
+        "starts_with": "Ring bell 2",
+        "signalled_by": "italics",
+        "is_shift": None,
+        "from": None,
+        "to": None,
+        "trigger": None,
+        "trigger_type": None,
+        "confidence": None,
+        "note": None,
+    }
+
+
+def test_candidates_without_text(capsys):
+    assert benjy.main(["candidates"]) == 1
+    assert "benjy.py extract" in capsys.readouterr().err
+    assert not benjy.TAGS.exists()
+
+
+def test_two_candidates_in_one_paragraph_get_separate_ids():
+    paragraphs = numbered([italic("One"), roman(" then "), italic("two"), roman(" then "), italic("three")])
+    passages = benjy.add_ids(benjy.find_passages(paragraphs))
+    assert [passage["id"] for passage in passages] == ["p1", "p1b", "p1c"]
+
+
+@pytest.mark.parametrize(
+    "paragraphs",
+    [
+        numbered([italic("Ring"), roman(" "), italic("the bell")]),
+        numbered([italic("Ring"), roman(", — "), italic("the bell")]),
+        numbered([italic("Ring")], [italic("the bell")]),
+        numbered([italic("Ring"), roman(",")], [roman("“"), italic("the bell")]),
+    ],
+)
+def test_adjoining_italics_are_one_candidate(paragraphs):
+    assert len(benjy.find_passages(paragraphs)) == 1
+
+
+# INV-3
+
+
+def test_rerun_keeps_the_tag_file(tagged, capsys):
+    fill("p1", is_shift="yes", note="mine")
+    before = benjy.TAGS.read_bytes()
+    benjy.TEXT.unlink()
+    assert benjy.main(["candidates"]) == 0
+    assert "Kept" in capsys.readouterr().out
+    assert benjy.TAGS.read_bytes() == before
+
+
+# REQ-04
+
+
+@pytest.mark.parametrize("field", ["trigger", "starts_with"])
+def test_quotation_not_in_text_is_reported(tagged, capsys, field):
+    fill("p3", **{field: "a purple walrus"})
+    assert benjy.main(["check"]) == 1
+    assert f'p3: {field} "a purple walrus" is not in' in capsys.readouterr().out
+
+
+def test_quotations_ignore_case_spacing_and_curly_quotes(tagged):
+    fill("p3", trigger="ADA'S   kettle hissed 12", starts_with="ring BELL")
+    assert benjy.main(["check"]) == 0
+
+
+@pytest.mark.parametrize("field", ["trigger_type", "confidence", "signalled_by"])
+def test_unknown_category_is_reported_with_allowed_values(tagged, capsys, field):
+    fill("p4", trigger="kettle", **{field: "wobbly"})
+    assert benjy.main(["check"]) == 1
+    allowed = ", ".join(benjy.CATEGORIES[field])
+    assert f'p4: {field} "wobbly" should be one of: {allowed}' in capsys.readouterr().out
+
+
+def test_is_shift_must_be_yes_or_no(tagged, capsys):
+    fill("p4", is_shift="perhaps")
+    assert benjy.main(["check"]) == 1
+    assert "p4: is_shift" in capsys.readouterr().out
+
+
+def test_trigger_type_needs_a_trigger_unless_unclear(tagged, capsys):
+    fill("p4", trigger_type="unclear")
+    assert benjy.main(["check"]) == 0
+    fill("p4", trigger_type="sound")
+    assert benjy.main(["check"]) == 1
+    assert "p4: trigger_type is sound but trigger is blank" in capsys.readouterr().out
+
+
+def test_blank_file_is_valid(tagged, capsys):
+    assert benjy.main(["check"]) == 0
+    assert "0 of 10 candidates judged" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("typo", ['"kettle', "kettle: hissed", '"kettle" hissed', "kettle \x07"])
+def test_broken_yaml_gives_one_line_with_its_number(tagged, capsys, typo):
+    fill("p10", note=typo)
+    lines = benjy.TAGS.read_text("utf-8").split("\n")
+    number = next(n for n, line in enumerate(lines, start=1) if typo in line)
+    capsys.readouterr()
+    assert benjy.main(["check"]) == 1
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert output.err.count("\n") == 1
+    assert f"line {number}:" in output.err
+
+
+# REQ-05
+
+
+def test_score_counts_judged_shifts_and_quoted_triggers(tagged, capsys):
+    fill("p1", is_shift="yes", trigger="kettle", trigger_type="sound")
+    fill("p2", is_shift="yes", trigger_type="unclear")
+    fill("p3", is_shift="yes", trigger="kettle", trigger_type="unclear")
+    fill("p4", is_shift="no", trigger="kettle", trigger_type="sound")
+    fill("p5", trigger="kettle")
+    assert benjy.main(["check"]) == 0
+    output = capsys.readouterr().out
+    assert "4 of 10 candidates judged" in output
+    assert "3 shifts, 1 with a quoted trigger" in output
+
+
+ADDED = """
+- id: mine
+  paragraph: 2
+  starts_with: "she said"
+  signalled_by: none
+  is_shift: yes
+  trigger: {trigger}
+  trigger_type: sound
+"""
+
+
+def add_shift(trigger):
+    head, marker, tail = benjy.TAGS.read_text("utf-8").partition("\n- id: p3\n")
+    benjy.TAGS.write_text(head + ADDED.format(trigger=trigger) + marker + tail, "utf-8")
+
+
+def test_added_shift_is_valid_but_not_scored(tagged, capsys):
+    add_shift("kettle")
+    assert benjy.main(["check"]) == 0
+    output = capsys.readouterr().out
+    assert "0 of 10 candidates judged" in output
+    assert "0 shifts, 0 with" in output
+
+
+def test_added_shift_is_checked(tagged, capsys):
+    add_shift("a purple walrus")
+    assert benjy.main(["check"]) == 1
+    assert "mine: trigger" in capsys.readouterr().out
+
+
+def test_added_shift_marked_as_a_candidate_is_reported(tagged, capsys):
+    add_shift("kettle\n  candidate: true")
+    assert benjy.main(["check"]) == 1
+    assert "11 entries are marked" in capsys.readouterr().out

@@ -1,0 +1,139 @@
+- id: p10
+  candidate: true
+  paragraph: 10
+  before: "...crawl through here without snagging on that nail.”"
+  starts_with: "Caddy uncaught me"
+  signalled_by: italics
+  is_shift:       # yes or no
+  from:
+  to:
+  trigger:        # words quoted from the text
+  trigger_type:   # touch, sound, smell, sight, name, place, unclear
+  confidence:     # high, medium, low
+  note:
+
+- id: p39
+  candidate: true
+  paragraph: 39
+  before: "...and like when she says we were asleep."
+  starts_with: "What are you"
+  signalled_by: italics
+  is_shift:       # yes or no
+  from:
+  to:
+  trigger:        # words quoted from the text
+  trigger_type:   # touch, sound, smell, sight, name, place, unclear
+  confidence:     # high, medium, low
+  note:
+
+- id: p62
+  candidate: true
+  paragraph: 62
+  before: "...We went back. “You must think.” Mother said."
+  starts_with: "Hold still now"
+  signalled_by: italics
+  is_shift:       # yes or no
+  from:
+  to:
+  trigger:        # words quoted from the text
+  trigger_type:   # touch, sound, smell, sight, name, place, unclear
+  confidence:     # high, medium, low
+  note:
+
+- id: p62b
+  candidate: true
+  paragraph: 62
+  before: "...gone, and you’ll have to think for him.”"
+  starts_with: "Now stomp"
+  signalled_by: italics
+  is_shift:       # yes or no
+  from:
+  to:
+  trigger:        # words quoted from the text
+  trigger_type:   # touch, sound, smell, sight, name, place, unclear
+  confidence:     # high, medium, low
+  note:
+
+- id: p69
+  candidate: true
+  paragraph: 69
+  before: "...got your Caddy. Haven’t you got your Caddy.”"
+  starts_with: "Cant you shut"
+  signalled_by: italics
+  is_shift:       # yes or no
+  from:
+  to:
+  trigger:        # words quoted from the text
+  trigger_type:   # touch, sound, smell, sight, name, place, unclear
+  confidence:     # high, medium, low
+  note:
+
+- id: p121
+  candidate: true
+  paragraph: 121
+  before: "...when Caddy says we are going to sleep."
+  starts_with: "Cry baby, Luster"
+  signalled_by: italics
+  is_shift:       # yes or no
+  from:
+  to:
+  trigger:        # words quoted from the text
+  trigger_type:   # touch, sound, smell, sight, name, place, unclear
+  confidence:     # high, medium, low
+  note:
+
+- id: p128
+  candidate: true
+  paragraph: 128
+  before: "...the door and opened it and stood there."
+  starts_with: "Mr Patterson was"
+  signalled_by: italics
+  is_shift:       # yes or no
+  from:
+  to:
+  trigger:        # words quoted from the text
+  trigger_type:   # touch, sound, smell, sight, name, place, unclear
+  confidence:     # high, medium, low
+  note:
+
+- id: p186
+  candidate: true
+  paragraph: 186
+  before: "...moaning.” I hushed and got in the water"
+  starts_with: "and Roskus came"
+  signalled_by: italics
+  is_shift:       # yes or no
+  from:
+  to:
+  trigger:        # words quoted from the text
+  trigger_type:   # touch, sound, smell, sight, name, place, unclear
+  confidence:     # high, medium, low
+  note:
+
+- id: p215
+  candidate: true
+  paragraph: 215
+  before: "...hushed. Caddy smelled like trees in the rain."
+  starts_with: "What is the"
+  signalled_by: italics
+  is_shift:       # yes or no
+  from:
+  to:
+  trigger:        # words quoted from the text
+  trigger_type:   # touch, sound, smell, sight, name, place, unclear
+  confidence:     # high, medium, low
+  note:
+
+- id: p233
+  candidate: true
+  paragraph: 233
+  before: "...Versh squatted and I got on his back."
+  starts_with: "See you all"
+  signalled_by: italics
+  is_shift:       # yes or no
+  from:
+  to:
+  trigger:        # words quoted from the text
+  trigger_type:   # touch, sound, smell, sight, name, place, unclear
+  confidence:     # high, medium, low
+  note:
