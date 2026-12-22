@@ -123,6 +123,7 @@ def test_candidates_are_ten_located_and_blank(tagged):
         "before": "...now she said. Ada’s kettle hissed 2 times.",
         "starts_with": "Ring bell 2",
         "signalled_by": "italics",
+        "page": None,
         "is_shift": None,
         "from": None,
         "to": None,
@@ -298,3 +299,71 @@ def test_added_shift_marked_as_a_candidate_is_reported(tagged, capsys):
     add_shift("kettle\n  candidate: true")
     assert benjy.main(["check"]) == 1
     assert "11 entries are marked" in capsys.readouterr().out
+
+
+# REQ-09
+
+
+def test_page_is_optional_and_free_text(tagged):
+    fill("p1", page="12-13, top")
+    assert benjy.main(["check"]) == 0
+
+
+# REQ-10
+
+
+def test_show_prints_the_passage_and_its_surroundings(tagged, capsys):
+    before = benjy.TAGS.read_bytes()
+    capsys.readouterr()
+    assert benjy.main(["show", "p7"]) == 0
+    output = capsys.readouterr().out
+    assert output.startswith("p7: paragraph 7, starts with: Ring bell 7\n")
+    assert ">    7  Ada’s kettle hissed 7 times. _Ring bell 7 now_ she said." in output
+    shown = [int(number) for number in re.findall(r"(?m)^[> ] +(\d+)  ", output)]
+    assert shown == list(range(2, 13))
+    assert benjy.TAGS.read_bytes() == before
+
+
+def test_show_at_the_start_of_the_section(tagged, capsys):
+    capsys.readouterr()
+    assert benjy.main(["show", "p1"]) == 0
+    assert "\n>    1  Ada’s" in capsys.readouterr().out
+
+
+def test_show_keeps_every_word_of_a_long_paragraph(tagged, capsys):
+    words = "The well-worn kettle hissed again " * 20
+    benjy.TEXT.write_text(json.dumps(numbered([roman(words.strip())])), "utf-8")
+    capsys.readouterr()
+    assert benjy.main(["show", "p1"]) == 0
+    lines = capsys.readouterr().out.splitlines()[2:]
+    assert max(map(len, lines)) <= benjy.SHOW_WIDTH
+    assert " ".join(line[8:] for line in lines) == words.strip()
+
+
+def test_show_finds_an_added_shift(tagged, capsys):
+    add_shift("kettle")
+    assert benjy.main(["show", "mine"]) == 0
+    assert "mine: paragraph 2, starts with: she said" in capsys.readouterr().out
+
+
+def test_show_with_an_unknown_id_lists_the_known_ones(tagged, capsys):
+    assert benjy.main(["show", "p99"]) == 1
+    assert "no entry p99. It has: p1, p2," in capsys.readouterr().err
+
+
+def test_show_with_a_repeated_id_gives_one_line(tagged, capsys):
+    text = benjy.TAGS.read_text("utf-8")
+    benjy.TAGS.write_text(text.replace("- id: p4\n", "- id: p3\n"), "utf-8")
+    assert benjy.main(["show", "p3"]) == 1
+    assert "p3: id is used more than once" in capsys.readouterr().err
+
+
+def test_show_with_a_bad_paragraph_gives_one_line(tagged, capsys):
+    fill("p3", paragraph="900")
+    assert benjy.main(["show", "p3"]) == 1
+    assert "p3: paragraph should be a number from 1 to 12" in capsys.readouterr().err
+
+
+def test_show_without_text(capsys):
+    assert benjy.main(["show", "p1"]) == 1
+    assert "benjy.py extract" in capsys.readouterr().err

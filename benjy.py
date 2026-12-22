@@ -6,6 +6,7 @@ import http.client
 import json
 import re
 import sys
+import textwrap
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -24,6 +25,8 @@ FINGERPRINT = "d2d03ce78e3a724b6eb3e58d4e505848497064cfad474299fedbff88ad683435"
 CANDIDATE_COUNT = 10
 BEFORE_WORDS = 8
 STARTS_WITH_WORDS = 3
+SHOW_AROUND = 5
+SHOW_WIDTH = 80
 
 CATEGORIES = {
     "signalled_by": ["italics", "none"],
@@ -194,6 +197,7 @@ def format_candidate(passage):
   before: {quoted(passage["before"])}
   starts_with: {quoted(passage["starts_with"])}
   signalled_by: italics
+  page:           # in your own edition, optional
   is_shift:       # yes or no
   from:
   to:
@@ -368,15 +372,65 @@ def check():
         raise Stop(f"Problems to fix: {len(problems)}")
 
 
+# Show
+
+
+def mark_italics(paragraph):
+    """Return the paragraph's text with _underscores_ around its italics."""
+    text = ""
+    for run in paragraph["runs"]:
+        words = run["text"].strip(" ")
+        text += run["text"].replace(words, f"_{words}_") if run["italic"] and words else run["text"]
+    return text
+
+
+def show(name):
+    paragraphs = load_paragraphs()
+    entries = load_tags()
+    matches = [entry for entry in entries if value_of(entry, "id") == name]
+    if not matches:
+        known = ", ".join(filter(None, (value_of(entry, "id") for entry in entries)))
+        raise Stop(f"{TAGS.name} has no entry {name}. It has: {known}")
+    if len(matches) > 1:
+        raise Stop(f"{name}: id is used more than once")
+    entry = matches[0]
+    number = value_of(entry, "paragraph")
+    numbers = [str(paragraph["number"]) for paragraph in paragraphs]
+    if number not in numbers:
+        raise Stop(f"{name}: paragraph should be a number from 1 to {len(paragraphs)}")
+
+    print(f"{name}: paragraph {number}, starts with: {value_of(entry, 'starts_with') or ''}")
+    position = numbers.index(number)
+    for paragraph in paragraphs[max(0, position - SHOW_AROUND) : position + SHOW_AROUND + 1]:
+        marker = ">" if str(paragraph["number"]) == number else " "
+        margin = f"{marker}{paragraph['number']:>5}  "
+        print()
+        print(
+            textwrap.fill(
+                mark_italics(paragraph),
+                width=SHOW_WIDTH,
+                initial_indent=margin,
+                subsequent_indent=" " * len(margin),
+                break_long_words=False,
+                break_on_hyphens=False,
+            )
+        )
+
+
 def main(arguments=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("extract", help="download the novel and extract Benjy's section")
     commands.add_parser("candidates", help="write the first ten possible shifts to tag")
     commands.add_parser("check", help="check the tag file and count what is judged")
-    command = parser.parse_args(arguments).command
+    show_parser = commands.add_parser("show", help="print a passage with the text around it")
+    show_parser.add_argument("id", help="the entry's id in the tag file, such as p10")
+    options = parser.parse_args(arguments)
     try:
-        {"extract": extract, "candidates": candidates, "check": check}[command]()
+        if options.command == "show":
+            show(options.id)
+        else:
+            {"extract": extract, "candidates": candidates, "check": check}[options.command]()
     except Stop as stop:
         print(stop, file=sys.stderr)
         return 1

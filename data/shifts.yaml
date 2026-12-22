@@ -4,6 +4,7 @@
   before: "...crawl through here without snagging on that nail.”"
   starts_with: "Caddy uncaught me"
   signalled_by: italics
+  page:           # in your own edition, optional
   is_shift:       # yes or no
   from:
   to:
@@ -18,6 +19,7 @@
   before: "...and like when she says we were asleep."
   starts_with: "What are you"
   signalled_by: italics
+  page:           # in your own edition, optional
   is_shift:       # yes or no
   from:
   to:
@@ -32,6 +34,7 @@
   before: "...We went back. “You must think.” Mother said."
   starts_with: "Hold still now"
   signalled_by: italics
+  page:           # in your own edition, optional
   is_shift:       # yes or no
   from:
   to:
@@ -46,6 +49,7 @@
   before: "...gone, and you’ll have to think for him.”"
   starts_with: "Now stomp"
   signalled_by: italics
+  page:           # in your own edition, optional
   is_shift:       # yes or no
   from:
   to:
@@ -60,6 +64,7 @@
   before: "...got your Caddy. Haven’t you got your Caddy.”"
   starts_with: "Cant you shut"
   signalled_by: italics
+  page:           # in your own edition, optional
   is_shift:       # yes or no
   from:
   to:
@@ -74,6 +79,7 @@
   before: "...when Caddy says we are going to sleep."
   starts_with: "Cry baby, Luster"
   signalled_by: italics
+  page:           # in your own edition, optional
   is_shift:       # yes or no
   from:
   to:
@@ -88,6 +94,7 @@
   before: "...the door and opened it and stood there."
   starts_with: "Mr Patterson was"
   signalled_by: italics
+  page:           # in your own edition, optional
   is_shift:       # yes or no
   from:
   to:
@@ -102,6 +109,7 @@
   before: "...moaning.” I hushed and got in the water"
   starts_with: "and Roskus came"
   signalled_by: italics
+  page:           # in your own edition, optional
   is_shift:       # yes or no
   from:
   to:
@@ -116,6 +124,7 @@
   before: "...hushed. Caddy smelled like trees in the rain."
   starts_with: "What is the"
   signalled_by: italics
+  page:           # in your own edition, optional
   is_shift:       # yes or no
   from:
   to:
@@ -130,6 +139,7 @@
   before: "...Versh squatted and I got on his back."
   starts_with: "See you all"
   signalled_by: italics
+  page:           # in your own edition, optional
   is_shift:       # yes or no
   from:
   to:
