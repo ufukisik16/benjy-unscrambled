@@ -5,13 +5,13 @@
   starts_with: "Caddy uncaught me"
   signalled_by: italics
   page:           # in your own edition, optional
-  is_shift:       # yes or no
-  from:
-  to:
-  trigger:        # words quoted from the text
-  trigger_type:   # touch, sound, smell, sight, name, place, unclear
-  confidence:     # high, medium, low
-  note:
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'Uncle Maury''s letter, December 23, about 1900 or later'
+  trigger: 'You snagged on that nail again'
+  trigger_type: touch
+  confidence: high
+  note: 'Draft, unchecked. The snag at the broken place in the fence joins the two crossings. The year is uncertain, but Caddy is in school.'
 
 - id: p39
   candidate: true
@@ -20,13 +20,13 @@
   starts_with: "What are you"
   signalled_by: italics
   page:           # in your own edition, optional
-  is_shift:       # yes or no
-  from:
-  to:
-  trigger:        # words quoted from the text
-  trigger_type:   # touch, sound, smell, sight, name, place, unclear
-  confidence:     # high, medium, low
-  note:
+  is_shift: yes
+  from: 'Uncle Maury''s letter, December 23, about 1900 or later'
+  to: 'April 7, 1928'
+  trigger: 'What are you moaning about, Luster said'
+  trigger_type: sound
+  confidence: medium
+  note: 'Draft, unchecked. Return to the present, taking Luster''s voice as what breaks in. It also echoes Caddy''s question just before, What are you trying to tell Caddy.'
 
 - id: p62
   candidate: true
@@ -35,13 +35,13 @@
   starts_with: "Hold still now"
   signalled_by: italics
   page:           # in your own edition, optional
-  is_shift:       # yes or no
+  is_shift: no
   from:
   to:
   trigger:        # words quoted from the text
   trigger_type:   # touch, sound, smell, sight, name, place, unclear
-  confidence:     # high, medium, low
-  note:
+  confidence: high
+  note: 'Draft, unchecked. Versh is putting the overshoes on in the same scene, so the italics mark no change of time.'
 
 - id: p62b
   candidate: true
@@ -50,13 +50,13 @@
   starts_with: "Now stomp"
   signalled_by: italics
   page:           # in your own edition, optional
-  is_shift:       # yes or no
+  is_shift: no
   from:
   to:
   trigger:        # words quoted from the text
   trigger_type:   # touch, sound, smell, sight, name, place, unclear
-  confidence:     # high, medium, low
-  note:
+  confidence: high
+  note: 'Draft, unchecked. Still the overshoes, in the same scene as p62.'
 
 - id: p69
   candidate: true
@@ -65,13 +65,13 @@
   starts_with: "Cant you shut"
   signalled_by: italics
   page:           # in your own edition, optional
-  is_shift:       # yes or no
-  from:
-  to:
-  trigger:        # words quoted from the text
-  trigger_type:   # touch, sound, smell, sight, name, place, unclear
-  confidence:     # high, medium, low
-  note:
+  is_shift: yes
+  from: 'Uncle Maury''s letter, December 23, about 1900 or later'
+  to: 'April 7, 1928'
+  trigger: 'Cant you shut up that moaning and slobbering'
+  trigger_type: sound
+  confidence: medium
+  note: 'Draft, unchecked. Return to the present, taking Luster''s voice as what breaks in. Another reading is that Caddy''s name, repeated just before, is what starts the moaning.'
 
 - id: p121
   candidate: true
@@ -80,13 +80,13 @@
   starts_with: "Cry baby, Luster"
   signalled_by: italics
   page:           # in your own edition, optional
-  is_shift:       # yes or no
-  from:
-  to:
-  trigger:        # words quoted from the text
-  trigger_type:   # touch, sound, smell, sight, name, place, unclear
-  confidence:     # high, medium, low
-  note:
+  is_shift: yes
+  from: 'Drive to the cemetery with Mother and T. P., about 1912-13'
+  to: 'April 7, 1928'
+  trigger: 'Cry baby, Luster said'
+  trigger_type: sound
+  confidence: medium
+  note: 'Draft, unchecked. Return to the present, taking Luster''s voice as what breaks in. Father and Quentin are both dead and Miss Quentin is a baby, which gives the approximate date of the drive.'
 
 - id: p128
   candidate: true
@@ -95,13 +95,13 @@
   starts_with: "Mr Patterson was"
   signalled_by: italics
   page:           # in your own edition, optional
-  is_shift:       # yes or no
-  from:
-  to:
-  trigger:        # words quoted from the text
-  trigger_type:   # touch, sound, smell, sight, name, place, unclear
-  confidence:     # high, medium, low
-  note:
+  is_shift: yes
+  from: 'Uncle Maury''s letter, December 23, about 1900 or later'
+  to: 'A later letter to Mrs Patterson that Benjy carries alone, in the growing season, year uncertain'
+  trigger: 'Mrs Patterson came to the door'
+  trigger_type: sight
+  confidence: high
+  note: 'Draft, unchecked. A leap from one past to another. Mrs Patterson, the fence and the letter are common to both.'
 
 - id: p186
   candidate: true
@@ -110,13 +110,13 @@
   starts_with: "and Roskus came"
   signalled_by: italics
   page:           # in your own edition, optional
-  is_shift:       # yes or no
-  from:
-  to:
-  trigger:        # words quoted from the text
-  trigger_type:   # touch, sound, smell, sight, name, place, unclear
-  confidence:     # high, medium, low
-  note:
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The branch, the day of Damuddy''s death, 1898'
+  trigger: 'got in the water'
+  trigger_type: touch
+  confidence: high
+  note: 'Draft, unchecked. The same branch and the same water. Caddy is seven, and Benjy is three.'
 
 - id: p215
   candidate: true
@@ -125,13 +125,13 @@
   starts_with: "What is the"
   signalled_by: italics
   page:           # in your own edition, optional
-  is_shift:       # yes or no
-  from:
-  to:
-  trigger:        # words quoted from the text
-  trigger_type:   # touch, sound, smell, sight, name, place, unclear
-  confidence:     # high, medium, low
-  note:
+  is_shift: yes
+  from: 'The branch, the day of Damuddy''s death, 1898'
+  to: 'April 7, 1928'
+  trigger: 'What is the matter with you, Luster said'
+  trigger_type: sound
+  confidence: medium
+  note: 'Draft, unchecked. Return to the present, taking Luster''s voice as what breaks in. Benjy''s crying is common to both moments.'
 
 - id: p233
   candidate: true
@@ -140,10 +140,10 @@
   starts_with: "See you all"
   signalled_by: italics
   page:           # in your own edition, optional
-  is_shift:       # yes or no
-  from:
-  to:
-  trigger:        # words quoted from the text
-  trigger_type:   # touch, sound, smell, sight, name, place, unclear
-  confidence:     # high, medium, low
-  note:
+  is_shift: yes
+  from: 'The branch, the day of Damuddy''s death, 1898'
+  to: 'April 7, 1928'
+  trigger: 'See you all at the show tonight, Luster said'
+  trigger_type: sound
+  confidence: medium
+  note: 'Draft, unchecked. Return to the present, taking Luster''s voice as what breaks in. Another reading is that leaving the branch in both times makes the link.'

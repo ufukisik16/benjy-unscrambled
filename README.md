@@ -2,7 +2,9 @@
 
 The first section of William Faulkner's *The Sound and the Fury* moves between times without warning. This project records where Benjy's mind moves, and what in the text sets it off.
 
-The software does not interpret anything. It extracts the section, lists the first ten places to look, and checks that what you write is consistent with the text. Every time, trigger and confidence value comes from a person.
+The software does not interpret anything. It extracts the section, lists the first ten places to look, and checks that what you write is consistent with the text.
+
+**The current tags are a draft, and have not been checked yet.** Entries still in that state say "Draft, unchecked" in their `note`.
 
 ## Run it
 
