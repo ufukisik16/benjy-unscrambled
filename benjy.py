@@ -1,6 +1,7 @@
 """Prepare Benjy's section of The Sound and the Fury for tagging by hand."""
 
 import argparse
+import bisect
 import hashlib
 import http.client
 import json
@@ -17,6 +18,7 @@ ROOT = Path(__file__).resolve().parent
 PAGE = ROOT / "data/text/pg75170-images.html"
 TEXT = ROOT / "data/text/benjy.json"
 TAGS = ROOT / "data/shifts.yaml"
+READER = ROOT / "data/text/reader.json"
 
 SOURCE_URL = "https://www.gutenberg.org/cache/epub/75170/pg75170-images.html"
 SECTION_HEADING = "APRIL SEVENTH, 1928"
@@ -35,6 +37,7 @@ CATEGORIES = {
 }
 YES = ("yes", "true")
 NO = ("no", "false")
+READER_FIELDS = ["id", "page", "from", "to", "trigger", "trigger_type", "confidence", "note"]
 
 
 class Stop(Exception):
@@ -417,6 +420,120 @@ def show(name):
         )
 
 
+# Export
+
+
+def find_quotation(quotation, text):
+    """Return the (start, end) of each place the quotation occurs, ignoring what normalise does."""
+    normalised = ""
+    positions = []
+    for position, character in enumerate(text):
+        # A character becomes several when its case folds that way, and none after a space.
+        piece = " " if character.isspace() else normalise(character)
+        if piece == " " and normalised.endswith(" "):
+            continue
+        normalised += piece
+        positions += [position] * len(piece)
+    wanted = normalise(quotation)
+    starts = [m.start() for m in re.finditer(f"(?={re.escape(wanted)})", normalised)]
+    return [(positions[start], positions[start + len(wanted) - 1] + 1) for start in starts]
+
+
+def italic_starts(paragraph):
+    """Return where the words of each italic run begin."""
+    starts = []
+    position = 0
+    for run in paragraph["runs"]:
+        if run["italic"]:
+            starts.append(position + len(run["text"]) - len(run["text"].lstrip()))
+        position += len(run["text"])
+    return starts
+
+
+def locate_shift(entry, paragraph):
+    text = paragraph_text(paragraph)
+    starts = [start for start, _ in find_quotation(value_of(entry, "starts_with"), text)]
+    if value_of(entry, "signalled_by") == "italics":
+        italics = italic_starts(paragraph)
+        starts.sort(key=lambda start: start not in italics)
+    return starts[0]
+
+
+def locate_trigger(entry, at, paragraphs):
+    """Return (index, start, end) of the nearest occurrence, or None if it spans paragraphs."""
+    trigger = value_of(entry, "trigger")
+    if trigger is None:
+        return None
+    texts = [paragraph_text(paragraph) for paragraph in paragraphs]
+    offsets = [0]
+    for text in texts:
+        offsets.append(offsets[-1] + len(text) + 1)
+    index, start = at
+    shift = offsets[index] + start
+
+    def distance(match):
+        return max(match[0] - shift, shift - match[1] + 1, 0)
+
+    start, end = min(find_quotation(trigger, " ".join(texts)), key=distance)
+    index = bisect.bisect_right(offsets, start) - 1
+    if end > offsets[index] + len(texts[index]):
+        return None
+    return index, start - offsets[index], end - offsets[index]
+
+
+def passage_end(entries, paragraphs):
+    """Return how many paragraphs come before the first italic passage after the last entry."""
+    last = max(int(value_of(entry, "paragraph")) for entry in entries)
+    following = [p["paragraph"] for p in find_passages(paragraphs) if p["paragraph"] > last]
+    return following[0] - 1 if following else len(paragraphs)
+
+
+def javascript_index(paragraph, position):
+    """Convert a position to JavaScript's, which counts characters such as emoji as two."""
+    return len(paragraph_text(paragraph)[:position].encode("utf-16-le")) // 2
+
+
+def export_shift(entry, at, paragraphs, end):
+    index, start = at
+    shift = {field: value_of(entry, field) for field in READER_FIELDS}
+    shift["at"] = {
+        "paragraph": paragraphs[index]["number"],
+        "start": javascript_index(paragraphs[index], start),
+    }
+    shift["trigger_at"] = None
+    found = locate_trigger(entry, at, paragraphs)
+    if found and found[0] < end:
+        index, start, stop = found
+        shift["trigger_at"] = {
+            "paragraph": paragraphs[index]["number"],
+            "start": javascript_index(paragraphs[index], start),
+            "end": javascript_index(paragraphs[index], stop),
+        }
+    return shift
+
+
+def export():
+    paragraphs = load_paragraphs()
+    entries = load_tags()
+    problems = find_problems(entries, paragraphs)
+    if problems:
+        raise Stop(
+            f"{TAGS.name} has problems to fix: {len(problems)}. "
+            "To list them: uv run benjy.py check"
+        )
+    end = passage_end(entries, paragraphs)
+    located = []
+    for entry in entries:
+        if (value_of(entry, "is_shift") or "").lower() in YES:
+            index = int(value_of(entry, "paragraph")) - 1
+            located.append(((index, locate_shift(entry, paragraphs[index])), entry))
+    located.sort(key=lambda pair: pair[0])
+    shifts = [export_shift(entry, at, paragraphs, end) for at, entry in located]
+    content = json.dumps({"paragraphs": paragraphs[:end], "shifts": shifts}, ensure_ascii=False)
+    READER.write_text(content + "\n", "utf-8")
+    print(f"Wrote {end} paragraphs and {len(shifts)} shifts to {READER}")
+
+
 def main(arguments=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -425,12 +542,19 @@ def main(arguments=None):
     commands.add_parser("check", help="check the tag file and count what is judged")
     show_parser = commands.add_parser("show", help="print a passage with the text around it")
     show_parser.add_argument("id", help="the entry's id in the tag file, such as p10")
+    commands.add_parser("export", help="join the text and the tags for the reader")
     options = parser.parse_args(arguments)
     try:
         if options.command == "show":
             show(options.id)
         else:
-            {"extract": extract, "candidates": candidates, "check": check}[options.command]()
+            simple = {
+                "extract": extract,
+                "candidates": candidates,
+                "check": check,
+                "export": export,
+            }
+            simple[options.command]()
     except Stop as stop:
         print(stop, file=sys.stderr)
         return 1

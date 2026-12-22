@@ -51,6 +51,7 @@ def project(tmp_path, monkeypatch):
     monkeypatch.setattr(benjy, "PAGE", tmp_path / "data/text/page.html")
     monkeypatch.setattr(benjy, "TEXT", tmp_path / "data/text/benjy.json")
     monkeypatch.setattr(benjy, "TAGS", tmp_path / "data/shifts.yaml")
+    monkeypatch.setattr(benjy, "READER", tmp_path / "data/text/reader.json")
     (tmp_path / "data/text").mkdir(parents=True)
 
 
@@ -367,3 +368,110 @@ def test_show_with_a_bad_paragraph_gives_one_line(tagged, capsys):
 def test_show_without_text(capsys):
     assert benjy.main(["show", "p1"]) == 1
     assert "benjy.py extract" in capsys.readouterr().err
+
+
+# REQ-07
+
+
+def exported():
+    assert benjy.main(["export"]) == 0
+    return json.loads(benjy.READER.read_text("utf-8"))
+
+
+def quoted_at(data, place):
+    text = benjy.paragraph_text(data["paragraphs"][place["paragraph"] - 1])
+    return text[place["start"] : place["end"]]
+
+
+def test_export_holds_the_passage_and_only_the_shifts(tagged):
+    fill("p1", is_shift="no")
+    fill("p2", is_shift="yes", trigger="hissed 2", trigger_type="sound", **{"from": "today", "to": "1910"})
+    fill("p4", is_shift="yes")
+    data = exported()
+    # The eleventh paragraph begins the first passage after the ten candidates.
+    assert data["paragraphs"] == json.loads(benjy.TEXT.read_text("utf-8"))[:10]
+    assert [shift["id"] for shift in data["shifts"]] == ["p2", "p4"]
+    assert data["shifts"][0] == {
+        "id": "p2",
+        "page": None,
+        "from": "today",
+        "to": "1910",
+        "trigger": "hissed 2",
+        "trigger_type": "sound",
+        "confidence": None,
+        "note": None,
+        "at": {"paragraph": 2, "start": 29},
+        "trigger_at": {"paragraph": 2, "start": 13, "end": 21},
+    }
+    assert data["shifts"][1]["trigger"] is None
+    assert data["shifts"][1]["trigger_at"] is None
+
+
+def test_export_ends_with_the_section_when_no_passage_follows(tagged):
+    benjy.TEXT.write_text(json.dumps(TWELVE[:10] + numbered(*[[roman("Tea.")]] * 12)[10:]), "utf-8")
+    assert len(exported()["paragraphs"]) == 12
+
+
+def test_export_puts_shifts_in_text_order(tagged):
+    fill("p2", is_shift="yes")
+    add_shift("kettle")
+    text = benjy.TAGS.read_text("utf-8")
+    moved = text.replace('starts_with: "she said"', 'starts_with: "hissed 2"')
+    benjy.TAGS.write_text(moved, "utf-8")
+    assert [shift["id"] for shift in exported()["shifts"]] == ["mine", "p2"]
+
+
+def test_export_prefers_the_italic_occurrence_of_a_shift(tagged):
+    paragraphs = json.loads(json.dumps(TWELVE))
+    paragraphs[1]["runs"] = [roman("Ring bell 2, Ada said."), italic(" Ring bell 2"), roman(" again.")]
+    benjy.TEXT.write_text(json.dumps(paragraphs), "utf-8")
+    fill("p2", is_shift="yes")
+    assert exported()["shifts"][0]["at"] == {"paragraph": 2, "start": 23}
+
+
+def test_export_marks_the_trigger_nearest_the_shift(tagged):
+    fill("p3", is_shift="yes", trigger="SHE  said")
+    fill("p4", is_shift="yes", trigger="ada's kettle")
+    data = exported()
+    # In paragraph 3 the words follow the shift more closely than those that end paragraph 2.
+    assert data["shifts"][0]["trigger_at"]["paragraph"] == 3
+    assert quoted_at(data, data["shifts"][0]["trigger_at"]) == "she said"
+    assert data["shifts"][1]["trigger_at"]["paragraph"] == 4
+    assert quoted_at(data, data["shifts"][1]["trigger_at"]) == "Ada’s kettle"
+
+
+@pytest.mark.parametrize("trigger", ["hissed 12 times", "she said. Ada's kettle hissed 3"])
+def test_export_leaves_out_a_trigger_it_cannot_mark(tagged, trigger):
+    fill("p3", is_shift="yes", trigger=trigger)
+    shift = exported()["shifts"][0]
+    assert shift["trigger"] == trigger
+    assert shift["trigger_at"] is None
+
+
+def test_export_counts_positions_as_javascript_does(tagged):
+    paragraphs = json.loads(json.dumps(TWELVE))
+    # An emoji counts as two, and a sharp s matches "ss" but counts as one.
+    paragraphs[1]["runs"] = [roman("🫖 Weiß  tea. "), italic("Ring bell 2 now")]
+    benjy.TEXT.write_text(json.dumps(paragraphs), "utf-8")
+    fill("p2", is_shift="yes", trigger="weiss tea")
+    shift = exported()["shifts"][0]
+    assert shift["trigger_at"] == {"paragraph": 2, "start": 3, "end": 12}
+    assert shift["at"] == {"paragraph": 2, "start": 14}
+
+
+def test_export_without_text(capsys):
+    assert benjy.main(["export"]) == 1
+    assert "benjy.py extract" in capsys.readouterr().err
+    assert not benjy.READER.exists()
+
+
+@pytest.mark.parametrize("value", ["perhaps", '"yes'])
+def test_export_refuses_invalid_tags(tagged, capsys, value):
+    benjy.READER.write_text("earlier export", "utf-8")
+    fill("p3", is_shift=value)
+    capsys.readouterr()
+    assert benjy.main(["export"]) == 1
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert output.err.count("\n") == 1
+    assert benjy.READER.read_text("utf-8") == "earlier export"

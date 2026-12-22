@@ -1,0 +1,327 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f8f3e7;
+  --ink: #2a241d;
+  --quiet: #6a5f51;
+  --rule: #d9cfbb;
+  --accent: #97391f;
+  --highlight: #f0d5bd;
+  --gutter: 2.75rem;
+  --measure: 33rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1815;
+    --ink: #dcd2c2;
+    --quiet: #a59a89;
+    --rule: #423b32;
+    --accent: #e2906f;
+    --highlight: #56321f;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L',
+    Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+p {
+  margin: 0;
+}
+
+/* The left gutter holds the markers. */
+header,
+main {
+  max-width: calc(var(--measure) + var(--gutter) + 1.25rem);
+  margin: 0 auto;
+  padding: 0 1.25rem 0 var(--gutter);
+}
+
+header {
+  padding-top: 3.5rem;
+  padding-bottom: 3rem;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  color: var(--quiet);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: normal;
+}
+
+h2 {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+header p {
+  color: var(--quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+header p + p {
+  margin-top: 0.5rem;
+}
+
+main {
+  position: relative;
+  /* Room to scroll the last shift above the sheet. */
+  padding-bottom: 60vh;
+}
+
+main > p {
+  text-indent: 1.5em;
+}
+
+main > p:first-child {
+  text-indent: 0;
+}
+
+mark {
+  background: var(--highlight);
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+  border-radius: 6px;
+}
+
+.marker {
+  position: absolute;
+  left: 0;
+  width: var(--gutter);
+  height: 44px;
+  margin-top: -22px;
+  padding: 0;
+}
+
+/* One line broken into two that no longer meet. Borders stay visible in high contrast modes. */
+.marker::before,
+.marker::after {
+  content: '';
+  position: absolute;
+  height: 0.7rem;
+  border-left: 2px solid var(--accent);
+}
+
+.marker::before {
+  left: calc(50% - 4px);
+  bottom: calc(50% - 0.15rem);
+}
+
+.marker::after {
+  left: calc(50% + 2px);
+  top: calc(50% - 0.15rem);
+}
+
+.marker:hover::before,
+.marker:hover::after,
+.marker[aria-expanded='true']::before,
+.marker[aria-expanded='true']::after {
+  border-left-width: 4px;
+}
+
+.panel {
+  position: fixed;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 50vh;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  font-size: 1rem;
+  line-height: 1.45;
+  animation: appear 160ms ease-out;
+}
+
+.reading,
+.controls {
+  width: 100%;
+  max-width: calc(var(--measure) + var(--gutter) + 1.25rem);
+  margin: 0 auto;
+  padding: 0 1.25rem 0 var(--gutter);
+}
+
+.reading {
+  padding-top: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+blockquote,
+.no-trigger {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+blockquote::before {
+  content: '“';
+}
+
+blockquote::after {
+  content: '”';
+}
+
+.no-trigger {
+  color: var(--quiet);
+  font-style: italic;
+}
+
+dl {
+  margin: 0 0 0.75rem;
+}
+
+dl div {
+  display: flex;
+  gap: 0.75rem;
+}
+
+dt {
+  flex: 0 0 2.25rem;
+  color: var(--quiet);
+  font-style: italic;
+}
+
+dd {
+  min-width: 0;
+  margin: 0;
+}
+
+.quiet,
+.draft,
+.note {
+  font-size: 0.9375rem;
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+.draft {
+  color: var(--accent);
+}
+
+.note {
+  margin-top: 0.5rem;
+}
+
+.controls {
+  display: flex;
+  flex: none;
+  gap: 1.25rem;
+}
+
+.controls button {
+  min-height: 2.75rem;
+  padding: 0;
+  color: var(--accent);
+  font-size: 0.9375rem;
+}
+
+.controls button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.controls button[aria-disabled='true'] {
+  color: var(--quiet);
+  cursor: default;
+  opacity: 0.6;
+  text-decoration: none;
+}
+
+.controls button:last-child {
+  margin-left: auto;
+}
+
+/* Keep a marker reached with Tab clear of the sheet. */
+html:has(.panel) {
+  scroll-padding-bottom: 50vh;
+}
+
+@media (min-width: 74rem) {
+  html:has(.panel) {
+    scroll-padding-bottom: 0;
+  }
+
+  body {
+    font-size: 1.25rem;
+    line-height: 1.65;
+  }
+
+  header {
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+  }
+
+  main {
+    padding-bottom: 8rem;
+  }
+
+  .panel {
+    position: absolute;
+    top: var(--level);
+    right: auto;
+    bottom: auto;
+    left: calc(100% + 0.75rem);
+    width: 17rem;
+    max-height: calc(100vh - 2rem);
+    border: 0;
+  }
+
+  .reading,
+  .controls {
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

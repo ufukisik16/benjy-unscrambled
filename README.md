@@ -24,6 +24,23 @@ uv run benjy.py check        # check your tags and count them
 
 To run the tests: `uv run pytest -q`.
 
+## Open the reader
+
+The reader shows the tagged part of the section as a plain page. A mark in the margin shows where a shift begins. Select it to see the trigger, the two times and the note; press Escape to close.
+
+You need uv and [Node.js](https://nodejs.org/) 20.19 or later (on version 22, 22.12 or later). Run `uv run benjy.py extract` first if you haven't yet.
+
+```sh
+npm --prefix reader ci         # once, to install what the page needs
+npm --prefix reader run dev    # then open the address it prints
+```
+
+- `dev` first runs `uv run benjy.py export`, which joins the text and your tags in `data/text/reader.json`. It stops if `check` would find a problem.
+- After you edit a tag, run `uv run benjy.py export`, or restart `dev`, to see the change.
+- `npm --prefix reader test` runs the page's tests.
+
+**Don't publish a build without deciding to.** `npm --prefix reader run build` writes the page to `reader/dist/`, and that folder contains the novel's text. Git ignores it. Read [Copyright](#copyright) before you put it anywhere public.
+
 ## Tag the shifts
 
 Open `data/shifts.yaml` beside your copy of the novel. Each entry shows where an italic passage begins. Fill in the blank fields:
@@ -64,4 +81,4 @@ Tag before you consult scholars' timelines, so that the readings are your own. C
 
 The text comes from [Project Gutenberg #75170](https://www.gutenberg.org/ebooks/75170). It is in the public domain in the United States. Other countries differ, so check the law where you are.
 
-The novel's text is not in this repository. `extract` downloads it to `data/text/`, which git ignores. Only short quotations that locate each passage are included.
+The novel's text is not in this repository. `extract` downloads it to `data/text/`, which git ignores. The reader's export goes there too. Only short quotations that locate each passage are included.
