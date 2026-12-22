@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import http.client
 import json
 import re
 import sys
@@ -116,7 +117,7 @@ def download():
     try:
         with urllib.request.urlopen(SOURCE_URL, timeout=60) as response:
             return response.read()
-    except OSError as error:
+    except (OSError, http.client.HTTPException) as error:
         raise Stop(f"Could not download {SOURCE_URL}: {error}") from None
 
 
@@ -217,6 +218,22 @@ def candidates():
 # Check
 
 
+class TagLoader(yaml.BaseLoader):
+    """Keep every value as typed, so a trigger of "no" stays a word."""
+
+    def construct_mapping(self, node, deep=False):
+        # YAML would keep only the last of two repeated fields and lose the other reading.
+        seen = []
+        for key, _ in node.value:
+            if key.value in seen:
+                raise yaml.constructor.ConstructorError(
+                    problem=f"{key.value} appears twice in one entry",
+                    problem_mark=key.start_mark,
+                )
+            seen.append(key.value)
+        return super().construct_mapping(node, deep)
+
+
 def yaml_error_line(error, text):
     if isinstance(error, yaml.reader.ReaderError):
         return text.count("\n", 0, error.position) + 1
@@ -229,10 +246,12 @@ def yaml_error_line(error, text):
 def load_tags():
     if not TAGS.exists():
         raise Stop("The tag file is missing. Run this first: uv run benjy.py candidates")
-    text = TAGS.read_text("utf-8")
     try:
-        # BaseLoader keeps every value as typed, so a trigger of "no" stays a word.
-        entries = yaml.load(text, Loader=yaml.BaseLoader)
+        text = TAGS.read_text("utf-8")
+    except UnicodeDecodeError:
+        raise Stop(f"{TAGS.name} is not saved as UTF-8 text") from None
+    try:
+        entries = yaml.load(text, Loader=TagLoader)
     except yaml.YAMLError as error:
         reason = getattr(error, "problem", None) or error.reason
         line = yaml_error_line(error, text)

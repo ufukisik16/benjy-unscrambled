@@ -228,6 +228,30 @@ def test_broken_yaml_gives_one_line_with_its_number(tagged, capsys, typo):
 # REQ-05
 
 
+def test_repeated_field_is_reported_instead_of_losing_a_reading(tagged, capsys):
+    text = benjy.TAGS.read_text("utf-8")
+    benjy.TAGS.write_text(text.replace("  trigger: ", "  trigger: kettle\n  trigger: ", 1), "utf-8")
+    capsys.readouterr()
+    assert benjy.main(["check"]) == 1
+    assert "trigger appears twice in one entry" in capsys.readouterr().err
+
+
+def test_tag_file_in_another_encoding_gives_one_line(tagged, capsys):
+    benjy.TAGS.write_text(benjy.TAGS.read_text("utf-8"), "utf-16")
+    capsys.readouterr()
+    assert benjy.main(["check"]) == 1
+    assert "not saved as UTF-8" in capsys.readouterr().err
+
+
+def test_interrupted_download_gives_one_line(monkeypatch, capsys):
+    def dropped(*args, **kwargs):
+        raise benjy.http.client.IncompleteRead(b"")
+
+    monkeypatch.setattr(benjy.urllib.request, "urlopen", dropped)
+    assert benjy.main(["extract"]) == 1
+    assert "Could not download" in capsys.readouterr().err
+
+
 def test_score_counts_judged_shifts_and_quoted_triggers(tagged, capsys):
     fill("p1", is_shift="yes", trigger="kettle", trigger_type="sound")
     fill("p2", is_shift="yes", trigger_type="unclear")
