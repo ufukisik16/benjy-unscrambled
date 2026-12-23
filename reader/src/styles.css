@@ -353,17 +353,13 @@ main > .opening::first-letter {
   line-height: 0.8;
 }
 
-/* A break in the followed memory: the editor's words, between hairlines that do not quite meet. */
+/* A break in the followed memory: the editor's words, between hairlines. */
 
 .seam {
-  --rule: linear-gradient(var(--quiet), var(--quiet));
   margin: 3rem 0;
   padding: 1.4rem 0 1.5rem;
-  background:
-    var(--rule) 0 0 / 58% 1px no-repeat,
-    var(--rule) 100% 4px / 39% 1px no-repeat,
-    var(--rule) 0 100% / 34% 1px no-repeat,
-    var(--rule) 100% calc(100% - 4px) / 63% 1px no-repeat;
+  border: solid var(--quiet);
+  border-width: 1px 0;
   color: var(--quiet);
   font-size: 1rem;
   line-height: 1.4;
@@ -494,14 +490,10 @@ blockquote::after {
   font-style: italic;
 }
 
-/* A short rule that does not quite meet. */
-.broken-rule {
+.short-rule {
   width: 4.5rem;
-  height: 5px;
-  margin: 0.9rem 0 0.5rem;
-  background:
-    linear-gradient(var(--ink), var(--ink)) 0 0 / 2rem 1px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) 2.35rem 4px / 2.15rem 1px no-repeat;
+  margin: 0.9rem 0 0.6rem;
+  border-top: 1px solid var(--ink);
 }
 
 dl {

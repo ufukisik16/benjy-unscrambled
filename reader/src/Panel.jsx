@@ -59,7 +59,7 @@ export default function Panel({
         {shift.trigger || shift.answer ? (
           <div className="pair">
             {shift.trigger && <Quotation label="Before" kind="link" words={shift.trigger} />}
-            {shift.trigger && shift.answer && <div className="broken-rule" />}
+            {shift.trigger && shift.answer && <div className="short-rule" />}
             {shift.answer && <Quotation label="After" kind="link" words={shift.answer} />}
           </div>
         ) : (
