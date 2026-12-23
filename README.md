@@ -103,3 +103,8 @@ The text comes from [Project Gutenberg #75170](https://www.gutenberg.org/ebooks/
 The novel's text is not in this repository. `extract` downloads it to `data/text/`, which git ignores. The reader's export goes there too. Only short quotations that locate each passage are included.
 
 The reader's typefaces, Sorts Mill Goudy and Goudy Bookletter 1911, are under the SIL Open Font License and are bundled with the page.
+
+## Licence
+
+- **Code:** [MIT](LICENSE), © 2026 Ufuk Işık.
+- **Readings in `data/shifts.yaml`:** [Creative Commons Attribution 4.0](data/LICENSE), © 2026 Ufuk Işık. You may reuse and change them if you give credit. This covers the readings, not Faulkner's quoted words.
