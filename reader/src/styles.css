@@ -557,12 +557,18 @@ dd {
 .event {
   position: relative;
   display: grid;
-  grid-template-columns: 1.4rem 1fr auto;
+  /* Every row of a memory told out of order keeps room for "first, 6", so that the figures and
+     the sentences line up. */
+  grid-template-columns: 1.4rem 1fr minmax(4.25rem, auto);
   align-items: baseline;
   width: 100%;
   min-height: 2.75rem;
   padding: 0.45rem 0;
   text-align: left;
+}
+
+.in-order + ol .event {
+  grid-template-columns: 1.4rem 1fr;
 }
 
 .event:focus-visible,
@@ -572,6 +578,7 @@ dd {
 
 .event .places {
   display: flex;
+  justify-content: flex-end;
   margin: -0.45rem 0;
 }
 
