@@ -7,11 +7,33 @@
   page:           # in your own edition, optional
   is_shift: yes
   from: 'April 7, 1928'
-  to: 'Uncle Maury''s letter, December 23, about 1900 or later'
+  to: 'December 23, about 1900 or later, crossing the garden'
+  memory: 'The letter'
   trigger: 'You snagged on that nail again'
+  answer: 'Caddy uncaught me'
   trigger_type: touch
   confidence: high
-  note: 'Draft, unchecked. The snag at the broken place in the fence joins the two crossings. The year is uncertain, but Caddy is in school.'
+  last_heard:
+  heard_again:
+  note: 'Draft, unchecked. One snag, two crossings of the same broken fence. The memory opens in the middle of the errand.'
+
+- id: p12
+  paragraph: 12
+  before: "...want your hands froze on Christmas, do you."
+  starts_with: "It's too cold out there"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'December 23, about 1900 or later, crossing the garden'
+  to: 'Earlier that same December 23, at the house'
+  memory: 'The letter'
+  trigger: 'Or they''ll get froze'
+  answer: 'It''s too cold out there'
+  trigger_type: touch
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'Draft, unchecked. With no italics, the memory runs back to before the errand began. The branch memory opens the same way at p188.'
 
 - id: p39
   candidate: true
@@ -21,12 +43,34 @@
   signalled_by: italics
   page:           # in your own edition, optional
   is_shift: yes
-  from: 'Uncle Maury''s letter, December 23, about 1900 or later'
+  from: 'Earlier that same December 23, at the house'
   to: 'April 7, 1928'
-  trigger: 'What are you moaning about, Luster said'
+  memory: 'The present'
+  trigger: 'What are you trying to tell Caddy'
+  answer: 'What are you moaning about, Luster said'
   trigger_type: sound
   confidence: medium
-  note: 'Draft, unchecked. Return to the present, taking Luster''s voice as what breaks in. It also echoes Caddy''s question just before, What are you trying to tell Caddy.'
+  last_heard:
+  heard_again:
+  note: 'Draft, unchecked. Two people ask Benjy nearly the same question. Caddy wants the answer.'
+
+- id: p40
+  paragraph: 40
+  before: "...We went through the fence, into the lot."
+  starts_with: "What is it"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'Earlier that same December 23, at the house'
+  memory: 'The letter'
+  trigger: 'What are you moaning about, Luster said'
+  answer: 'What are you trying to tell Caddy'
+  trigger_type: sound
+  confidence: high
+  last_heard: 'What are you trying to tell Caddy'
+  heard_again: 'What are you trying to tell Caddy'
+  note: 'Draft, unchecked. Caddy''s question is still hanging when the memory returns. Only one paragraph of 1928 has come between.'
 
 - id: p62
   candidate: true
@@ -66,12 +110,34 @@
   signalled_by: italics
   page:           # in your own edition, optional
   is_shift: yes
-  from: 'Uncle Maury''s letter, December 23, about 1900 or later'
+  from: 'Earlier that same December 23, at the house'
   to: 'April 7, 1928'
-  trigger: 'Cant you shut up that moaning and slobbering'
-  trigger_type: sound
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
   confidence: medium
-  note: 'Draft, unchecked. Return to the present, taking Luster''s voice as what breaks in. Another reading is that Caddy''s name, repeated just before, is what starts the moaning.'
+  last_heard:
+  heard_again:
+  note: 'Draft, unchecked. No clear link in the words. Caddy''s comfort stops and Luster''s scolding takes its place.'
+
+- id: p70
+  paragraph: 70
+  before: "...the carriage was. It had a new wheel."
+  starts_with: "Git in, now"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'Drive to the cemetery with Mother and T. P., about 1913'
+  memory: 'The cemetery drive'
+  trigger: 'It had a new wheel'
+  answer: 'Look at them wheels'
+  trigger_type: sight
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Draft, unchecked. The carriage house holds the same carriage. The wheel is new in 1928; in the memory the old ones are about to go.'
 
 - id: p121
   candidate: true
@@ -81,12 +147,34 @@
   signalled_by: italics
   page:           # in your own edition, optional
   is_shift: yes
-  from: 'Drive to the cemetery with Mother and T. P., about 1912-13'
+  from: 'Drive to the cemetery with Mother and T. P., about 1913'
   to: 'April 7, 1928'
-  trigger: 'Cry baby, Luster said'
-  trigger_type: sound
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: low
+  last_heard:
+  heard_again:
+  note: 'Draft, unchecked. No clear link in the words. The bright shapes of the drive may answer to the spinning yellow light in the barn. Miss Quentin is old enough to play with Luster, which gives the rough date of the drive.'
+
+- id: p122
+  paragraph: 122
+  before: "...head knocked off with one of them balls."
+  starts_with: "Keep your hands in"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'December 23, about 1900 or later, on the way to Mrs Patterson'
+  memory: 'The letter'
+  trigger: 'We went through the barn'
+  answer: 'We went around the barn'
+  trigger_type: place
   confidence: medium
-  note: 'Draft, unchecked. Return to the present, taking Luster''s voice as what breaks in. Father and Quentin are both dead and Miss Quentin is a baby, which gives the approximate date of the drive.'
+  last_heard: 'You don''t want your hands froze on Christmas, do you'
+  heard_again: 'You dont want your hands froze on Christmas, do you'
+  note: 'Draft, unchecked. Caddy''s sentence about frozen hands returns almost word for word, a hundred paragraphs after it was cut off at p11.'
 
 - id: p128
   candidate: true
@@ -96,12 +184,34 @@
   signalled_by: italics
   page:           # in your own edition, optional
   is_shift: yes
-  from: 'Uncle Maury''s letter, December 23, about 1900 or later'
+  from: 'December 23, about 1900 or later, on the way to Mrs Patterson'
   to: 'A later letter to Mrs Patterson that Benjy carries alone, in the growing season, year uncertain'
+  memory: 'Mrs Patterson''s garden'
   trigger: 'Mrs Patterson came to the door'
+  answer: 'Mrs Patterson came across the garden, running'
   trigger_type: sight
   confidence: high
-  note: 'Draft, unchecked. A leap from one past to another. Mrs Patterson, the fence and the letter are common to both.'
+  last_heard:
+  heard_again:
+  note: 'Draft, unchecked. From one past to another. Mrs Patterson, the fence and a letter from Uncle Maury are in both, but this time Caddy is not.'
+
+- id: p129
+  paragraph: 129
+  before: "...eyes again and I ran down the hill."
+  starts_with: "They aint nothing over"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'A later letter to Mrs Patterson that Benjy carries alone, in the growing season, year uncertain'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'I ran down the hill'
+  answer: 'We going down to the branch'
+  trigger_type: place
+  confidence: low
+  last_heard:
+  heard_again:
+  note: 'Draft, unchecked. Benjy runs downhill in the memory, and Luster is taking him down to the branch.'
 
 - id: p186
   candidate: true
@@ -112,11 +222,33 @@
   page:           # in your own edition, optional
   is_shift: yes
   from: 'April 7, 1928'
-  to: 'The branch, the day of Damuddy''s death, 1898'
+  to: 'The day of Damuddy''s death, 1898, being called to supper'
+  memory: 'The branch'
   trigger: 'got in the water'
+  answer: 'playing in the branch'
   trigger_type: touch
   confidence: high
-  note: 'Draft, unchecked. The same branch and the same water. Caddy is seven, and Benjy is three.'
+  last_heard:
+  heard_again:
+  note: 'Draft, unchecked. The same water, thirty years apart. The memory opens with its ending, the call to supper.'
+
+- id: p188
+  paragraph: 188
+  before: "...It’s not supper time yet. I’m not going."
+  starts_with: "She was wet"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of Damuddy''s death, 1898, being called to supper'
+  to: 'Earlier that same day in 1898, playing in the branch'
+  memory: 'The branch'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'Draft, unchecked. With no italics, the memory runs back to its beginning, as the letter does at p12. Nothing in the words marks the step.'
 
 - id: p215
   candidate: true
@@ -126,12 +258,34 @@
   signalled_by: italics
   page:           # in your own edition, optional
   is_shift: yes
-  from: 'The branch, the day of Damuddy''s death, 1898'
+  from: 'Earlier that same day in 1898, playing in the branch'
   to: 'April 7, 1928'
-  trigger: 'What is the matter with you, Luster said'
+  memory: 'The present'
+  trigger: 'Then they played in the branch'
+  answer: 'play in the branch like folks'
+  trigger_type: place
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'Draft, unchecked. Children are playing in the branch in both times, and Benjy is crying in both.'
+
+- id: p219
+  paragraph: 219
+  before: "...at a loony. Taint no luck in it."
+  starts_with: "Roskus came and said"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of Damuddy''s death, 1898, being called to supper'
+  memory: 'The branch'
+  trigger: 'Whyn''t you take him on home'
+  answer: 'Dilsey say for you all to come on to the house'
   trigger_type: sound
   confidence: medium
-  note: 'Draft, unchecked. Return to the present, taking Luster''s voice as what breaks in. Benjy''s crying is common to both moments.'
+  last_heard: 'Roskus came and said to come to supper'
+  heard_again: 'Roskus came and said to come to supper'
+  note: 'Draft, unchecked. The memory reaches the sentence it opened with at p186. In both times someone is saying to go home.'
 
 - id: p233
   candidate: true
@@ -141,9 +295,31 @@
   signalled_by: italics
   page:           # in your own edition, optional
   is_shift: yes
-  from: 'The branch, the day of Damuddy''s death, 1898'
+  from: 'The day of Damuddy''s death, 1898, being called to supper'
   to: 'April 7, 1928'
-  trigger: 'See you all at the show tonight, Luster said'
-  trigger_type: sound
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: low
+  last_heard:
+  heard_again:
+  note: 'Draft, unchecked. No clear link in the words. In both times Benjy is being taken away from the branch.'
+
+- id: p234
+  paragraph: 234
+  before: "...on, here. We got to find that quarter."
+  starts_with: "If we go slow"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of Damuddy''s death, 1898, being called to supper'
+  memory: 'The branch'
+  trigger:
+  answer:
+  trigger_type: unclear
   confidence: medium
-  note: 'Draft, unchecked. Return to the present, taking Luster''s voice as what breaks in. Another reading is that leaving the branch in both times makes the link.'
+  last_heard: 'If we walk slow it''ll be too dark for them to see'
+  heard_again: 'If we go slow, it''ll be dark when we get there'
+  note: 'Draft, unchecked. Quentin is still making the same argument. The memory seems to resume by its own momentum.'
