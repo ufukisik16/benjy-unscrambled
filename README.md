@@ -4,8 +4,6 @@ The first section of William Faulkner's *The Sound and the Fury* moves between t
 
 The software does not interpret anything. It extracts the section, lists the first ten places to look, and checks that what you write is consistent with the text.
 
-**The current tags are a draft, and have not been checked yet.** Entries still in that state say "Draft, unchecked" in their `note`.
-
 ## Run it
 
 You need [uv](https://docs.astral.sh/uv/).

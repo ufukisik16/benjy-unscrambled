@@ -15,7 +15,7 @@
   confidence: high
   last_heard:
   heard_again:
-  note: 'Draft, unchecked. One snag, two crossings of the same broken fence. The memory opens in the middle of the errand.'
+  note: 'One snag, two crossings of the same broken fence. The memory opens in the middle of the errand.'
 
 - id: p12
   paragraph: 12
@@ -33,7 +33,7 @@
   confidence: medium
   last_heard:
   heard_again:
-  note: 'Draft, unchecked. With no italics, the memory runs back to before the errand began. The branch memory opens the same way at p188.'
+  note: 'With no italics, the memory runs back to before the errand began. The branch memory opens the same way at p188.'
 
 - id: p39
   candidate: true
@@ -52,7 +52,7 @@
   confidence: medium
   last_heard:
   heard_again:
-  note: 'Draft, unchecked. Two people ask Benjy nearly the same question. Caddy wants the answer.'
+  note: 'Two people ask Benjy nearly the same question. Caddy wants the answer.'
 
 - id: p40
   paragraph: 40
@@ -70,7 +70,7 @@
   confidence: high
   last_heard: 'What are you trying to tell Caddy'
   heard_again: 'What are you trying to tell Caddy'
-  note: 'Draft, unchecked. Caddy''s question is still hanging when the memory returns. Only one paragraph of 1928 has come between.'
+  note: 'Caddy''s question is still hanging when the memory returns. Only one paragraph of 1928 has come between.'
 
 - id: p62
   candidate: true
@@ -85,7 +85,7 @@
   trigger:        # words quoted from the text
   trigger_type:   # touch, sound, smell, sight, name, place, unclear
   confidence: high
-  note: 'Draft, unchecked. Versh is putting the overshoes on in the same scene, so the italics mark no change of time.'
+  note: 'Versh is putting the overshoes on in the same scene, so the italics mark no change of time.'
 
 - id: p62b
   candidate: true
@@ -100,7 +100,7 @@
   trigger:        # words quoted from the text
   trigger_type:   # touch, sound, smell, sight, name, place, unclear
   confidence: high
-  note: 'Draft, unchecked. Still the overshoes, in the same scene as p62.'
+  note: 'Still the overshoes, in the same scene as p62.'
 
 - id: p69
   candidate: true
@@ -119,7 +119,7 @@
   confidence: medium
   last_heard:
   heard_again:
-  note: 'Draft, unchecked. No clear link in the words. Caddy''s comfort stops and Luster''s scolding takes its place.'
+  note: 'No clear link in the words. Caddy''s comfort stops and Luster''s scolding takes its place.'
 
 - id: p70
   paragraph: 70
@@ -137,7 +137,7 @@
   confidence: high
   last_heard:
   heard_again:
-  note: 'Draft, unchecked. The carriage house holds the same carriage. The wheel is new in 1928; in the memory the old ones are about to go.'
+  note: 'The carriage house holds the same carriage. The wheel is new in 1928; in the memory the old ones are about to go.'
 
 - id: p121
   candidate: true
@@ -156,7 +156,7 @@
   confidence: low
   last_heard:
   heard_again:
-  note: 'Draft, unchecked. No clear link in the words. The bright shapes of the drive may answer to the spinning yellow light in the barn. Miss Quentin is old enough to play with Luster, which gives the rough date of the drive.'
+  note: 'No clear link in the words. The bright shapes of the drive may answer to the spinning yellow light in the barn. Miss Quentin is old enough to play with Luster, which gives the rough date of the drive.'
 
 - id: p122
   paragraph: 122
@@ -174,7 +174,7 @@
   confidence: medium
   last_heard: 'You don''t want your hands froze on Christmas, do you'
   heard_again: 'You dont want your hands froze on Christmas, do you'
-  note: 'Draft, unchecked. Caddy''s sentence about frozen hands returns almost word for word, a hundred paragraphs after it was cut off at p11.'
+  note: 'Caddy''s sentence about frozen hands returns almost word for word, a hundred paragraphs after it was cut off at p11.'
 
 - id: p128
   candidate: true
@@ -193,7 +193,7 @@
   confidence: high
   last_heard:
   heard_again:
-  note: 'Draft, unchecked. From one past to another. Mrs Patterson, the fence and a letter from Uncle Maury are in both, but this time Caddy is not.'
+  note: 'From one past to another. Mrs Patterson, the fence and a letter from Uncle Maury are in both, but this time Caddy is not.'
 
 - id: p129
   paragraph: 129
@@ -211,7 +211,7 @@
   confidence: low
   last_heard:
   heard_again:
-  note: 'Draft, unchecked. Benjy runs downhill in the memory, and Luster is taking him down to the branch.'
+  note: 'Benjy runs downhill in the memory, and Luster is taking him down to the branch.'
 
 - id: p186
   candidate: true
@@ -230,7 +230,7 @@
   confidence: high
   last_heard:
   heard_again:
-  note: 'Draft, unchecked. The same water, thirty years apart. The memory opens with its ending, the call to supper.'
+  note: 'The same water, thirty years apart. The memory opens with its ending, the call to supper.'
 
 - id: p188
   paragraph: 188
@@ -248,7 +248,7 @@
   confidence: medium
   last_heard:
   heard_again:
-  note: 'Draft, unchecked. With no italics, the memory runs back to its beginning, as the letter does at p12. Nothing in the words marks the step.'
+  note: 'With no italics, the memory runs back to its beginning, as the letter does at p12. Nothing in the words marks the step.'
 
 - id: p215
   candidate: true
@@ -267,7 +267,7 @@
   confidence: medium
   last_heard:
   heard_again:
-  note: 'Draft, unchecked. Children are playing in the branch in both times, and Benjy is crying in both.'
+  note: 'Children are playing in the branch in both times, and Benjy is crying in both.'
 
 - id: p219
   paragraph: 219
@@ -285,7 +285,7 @@
   confidence: medium
   last_heard: 'Roskus came and said to come to supper'
   heard_again: 'Roskus came and said to come to supper'
-  note: 'Draft, unchecked. The memory reaches the sentence it opened with at p186. In both times someone is saying to go home.'
+  note: 'The memory reaches the sentence it opened with at p186. In both times someone is saying to go home.'
 
 - id: p233
   candidate: true
@@ -304,7 +304,7 @@
   confidence: low
   last_heard:
   heard_again:
-  note: 'Draft, unchecked. No clear link in the words. In both times Benjy is being taken away from the branch.'
+  note: 'No clear link in the words. In both times Benjy is being taken away from the branch.'
 
 - id: p234
   paragraph: 234
@@ -322,4 +322,4 @@
   confidence: medium
   last_heard: 'If we walk slow it''ll be too dark for them to see'
   heard_again: 'If we go slow, it''ll be dark when we get there'
-  note: 'Draft, unchecked. Quentin is still making the same argument. The memory seems to resume by its own momentum.'
+  note: 'Quentin is still making the same argument. The memory seems to resume by its own momentum.'
