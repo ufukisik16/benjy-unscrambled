@@ -25,6 +25,10 @@
       paragraphs: [185]
     - what: "They leave to look for the quarter again."
       paragraphs: [233]
+    - what: "Luster is taking the golf ball home, and will not let Benjy have it."
+      paragraphs: [398]
+    - what: "Luster is still looking. He says he had it right here."
+      paragraphs: [442]
 
 - memory: The letter
   summary: "Two days before Christmas, Caddy and Benjy take a letter from Uncle Maury to Mrs Patterson, and nobody must see them. Caddy thinks it is a Christmas surprise."
@@ -74,8 +78,8 @@
     - what: "Benjy sees Mrs Patterson's eyes again and runs down the hill."
       paragraphs: [128]
 
-- memory: The branch
-  summary: "On the day of Damuddy's death in 1898, the children play in the branch. Caddy says she will run away, and Benjy cries. Later she tells him she will not."
+- memory: Damuddy's death
+  summary: "On the day Damuddy dies in 1898, the children play in the branch and come home to a house full of lights. Caddy is sure it is a party, and climbs the tree to see it."
   events:
     - what: "Caddy squats in the water and wets her dress. Versh says she will be whipped."
       paragraphs: [188]
@@ -91,3 +95,75 @@
       paragraphs: [224]
     - what: "They go up the hill, and Quentin stays down at the branch."
       paragraphs: [235]
+    - what: "There is a light in every window. Versh thinks there is company."
+      paragraphs: [262]
+    - what: "Jason tells Father that Caddy and Quentin threw water on each other."
+      paragraphs: [276]
+    - what: "Father sends them to eat in the kitchen, and tells them to mind Caddy."
+      paragraphs: [278]
+    - what: "They hear Mother crying. Caddy says it is somebody singing, at a party."
+      paragraphs: [299]
+    - what: "Dilsey sends them up to bed, but Caddy takes them down to Versh's house."
+      paragraphs: [335]
+    - what: "Frony asks about the funeral. Caddy will not believe there is one."
+      paragraphs: [404]
+    - what: "Caddy tells Jason that Father would not let the buzzards in to Damuddy."
+      paragraphs: [448]
+    - what: "She leads them round to the parlor window to see the party."
+      paragraphs: [457]
+    - what: "Versh pushes Caddy up the tree, and they watch the muddy bottom of her drawers."
+      paragraphs: [500]
+
+- memory: Caddy's wedding
+  summary: "At Caddy's wedding in 1910, T. P. and Benjy drink what they find in the cellar and watch through the parlor window. Benjy cannot stop crying, and Quentin comes for them."
+  events:
+    - what: "They see the lights coming up the drive. T. P. goes to the cellar for bottles."
+      paragraphs: [470]
+    - what: "T. P. drags a box under the window, laughing."
+      paragraphs: [489]
+    - what: "Benjy sees Caddy with flowers in her hair and a long veil. T. P. pulls him away."
+      paragraphs: [505]
+    - what: "They go back to the cellar and drink more."
+      paragraphs: [508]
+    - what: "Quentin kicks T. P. Caddy puts her arms round Benjy, and he cannot smell trees any more."
+      paragraphs: [511]
+    - what: "Quentin kicks T. P. again, into the pigs' trough."
+      paragraphs: [237]
+    - what: "Quentin makes Benjy drink something hot until he is quiet."
+      paragraphs: [250]
+
+- memory: Quentin's death
+  summary: "After Quentin's death in 1910, Benjy is kept away from the house. Roskus says there is no luck on the place."
+  events:
+    - what: "T. P. dresses him. Dilsey is singing, Benjy cries, and she stops."
+      paragraphs: [339]
+    - what: "They are not allowed near the house, so they play in the branch."
+      paragraphs: [342]
+    - what: "Roskus milks with one hand and calls T. P. to finish."
+      paragraphs: [346]
+    - what: "By the fire at bedtime, Roskus says there have been two, and there will be one more."
+      paragraphs: [357]
+
+- memory: Father's death
+  summary: "On the night Father dies in 1912, T. P. takes Benjy out of the house. Benjy is kept away until they watch the funeral go by."
+  events:
+    - what: "Benjy smells it in the night. T. P. dresses him and takes him out."
+      paragraphs: [418]
+    - what: "Dan is howling in the yard. T. P. says that he smells it too."
+      paragraphs: [429]
+    - what: "In the pasture, by the ditch with Nancy's bones, T. P. lets Benjy cry."
+      paragraphs: [416, 439]
+    - what: "Kept down at T. P.'s house, Benjy takes the babies' spools and cries."
+      paragraphs: [366]
+    - what: "At bedtime, Roskus says that makes three."
+      paragraphs: [378]
+    - what: "From the corner of the fence, T. P. shows him the carriage with the glass in it."
+      paragraphs: [397]
+
+- memory: Roskus's death
+  summary: "Dilsey moans, and Benjy cries with her. The text does not say for whom, but it seems to be Roskus."
+  events:
+    - what: "When Dilsey moans, Benjy cries and Blue howls. When she stops, they stop."
+      paragraphs: [408]
+    - what: "Frony wants them taken down to the barn. Luster is afraid of what he saw there."
+      paragraphs: [412]

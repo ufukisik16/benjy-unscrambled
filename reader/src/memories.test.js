@@ -145,9 +145,9 @@ describe.runIf(existsSync(real))('with the real data', () => {
     }
     expect(placesIn('The letter').findIndex(([place]) => place === 1)).toBe(5)
     const roskus = data.memories
-      .find(({ name }) => name === 'The branch')
+      .find(({ name }) => name === "Damuddy's death")
       .events.findIndex(({ what }) => what.startsWith('Roskus calls'))
-    expect(placesIn('The branch')[roskus]).toEqual([1, 6])
+    expect(placesIn("Damuddy's death")[roskus]).toEqual([1, 6])
   })
 
   test('REQ-15: every event is in a paragraph that its memory shows', () => {

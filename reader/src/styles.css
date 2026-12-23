@@ -206,6 +206,14 @@ h3 {
   text-align: left;
 }
 
+/* A mouse needs less room than a finger, so that a long list still fits the title page. */
+@media (pointer: fine) {
+  .contents button {
+    min-height: 1.875rem;
+    padding: 0.15rem 0;
+  }
+}
+
 .contents button:focus-visible {
   outline-offset: 0;
 }

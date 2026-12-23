@@ -223,7 +223,7 @@
   is_shift: yes
   from: 'April 7, 1928'
   to: 'The day of Damuddy''s death, 1898, being called to supper'
-  memory: 'The branch'
+  memory: 'Damuddy''s death'
   trigger: 'got in the water'
   answer: 'playing in the branch'
   trigger_type: touch
@@ -241,7 +241,7 @@
   is_shift: yes
   from: 'The day of Damuddy''s death, 1898, being called to supper'
   to: 'Earlier that same day in 1898, playing in the branch'
-  memory: 'The branch'
+  memory: 'Damuddy''s death'
   trigger:
   answer:
   trigger_type: unclear
@@ -278,7 +278,7 @@
   is_shift: yes
   from: 'April 7, 1928'
   to: 'The day of Damuddy''s death, 1898, being called to supper'
-  memory: 'The branch'
+  memory: 'Damuddy''s death'
   trigger: 'Whyn''t you take him on home'
   answer: 'Dilsey say for you all to come on to the house'
   trigger_type: sound
@@ -315,7 +315,7 @@
   is_shift: yes
   from: 'April 7, 1928'
   to: 'The day of Damuddy''s death, 1898, being called to supper'
-  memory: 'The branch'
+  memory: 'Damuddy''s death'
   trigger:
   answer:
   trigger_type: unclear
@@ -323,3 +323,399 @@
   last_heard: 'If we walk slow it''ll be too dark for them to see'
   heard_again: 'If we go slow, it''ll be dark when we get there'
   note: 'Quentin is still making the same argument. The memory seems to resume by its own momentum.'
+
+- id: p236
+  paragraph: 236
+  before: "...was milking the cow in the barn door."
+  starts_with: "The cows came"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of Damuddy''s death, 1898, being called to supper'
+  to: 'Caddy''s wedding, April 1910, drunk in the barn'
+  memory: 'Caddy''s wedding'
+  trigger: 'Roskus was milking the cow in the barn door'
+  answer: 'The cows came jumping out of the barn'
+  trigger_type: sight
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'The same barn door, and cows in both. The memory opens near its end: what leads up to this comes at p470, and p511 stops just short of it.'
+
+- id: p255
+  paragraph: 255
+  before: "...went on with them, up the bright hill."
+  starts_with: "At the top of"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'Caddy''s wedding, April 1910, drunk in the barn'
+  to: 'The evening of Damuddy''s death, 1898, going up to the house'
+  memory: 'Damuddy''s death'
+  trigger: 'up the bright hill'
+  answer: 'At the top of the hill'
+  trigger_type: place
+  confidence: high
+  last_heard: 'He was down at the branch'
+  heard_again: 'Quentin was still standing there by the branch'
+  note: 'Drunk, Benjy goes up one hill and arrives at the top of another. Quentin is still where the memory left him, twenty paragraphs earlier.'
+
+- id: p338
+  paragraph: 338
+  before: "...Versh’s house. I liked to smell Versh’s house."
+  starts_with: "There was a fire"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The evening of Damuddy''s death, 1898, going up to the house'
+  to: 'After Quentin''s death, June 1910, kept down at Dilsey''s house'
+  memory: 'Quentin''s death'
+  trigger: 'I liked to smell Versh''s house'
+  answer: 'There was a fire in it'
+  trigger_type: place
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'The word "it" is the house in the sentence before, so one sentence carries on into another year. Nobody names the death. Benjy is kept away from the house, and p355 and p357 give the date.'
+
+- id: p353
+  paragraph: 353
+  before: "...said. “Turn that calf in if you done.”"
+  starts_with: "Taint no luck"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'After Quentin''s death, June 1910, kept down at Dilsey''s house'
+  to: 'After Quentin''s death, June 1910, put to bed by the fire'
+  memory: 'Quentin''s death'
+  trigger: 'Taint no luck on this place'
+  answer: 'Taint no luck on this place'
+  trigger_type: sound
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Roskus says the same words in the barn and by the fire. "Fifteen years now" gives 1910, and "They been two" counts Damuddy and Quentin. This may be the night before the barn or the night after it.'
+
+- id: p365
+  paragraph: 365
+  before: "...do all your work for you.” Dilsey said."
+  starts_with: "Take him and Quentin"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'After Quentin''s death, June 1910, put to bed by the fire'
+  to: 'After Father''s death, 1912, kept away from the house'
+  memory: 'Father''s death'
+  trigger: 'Sign T. P. got to do all your work for you'
+  answer: 'go and help your pa'
+  trigger_type: sound
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'The words follow straight on, as if Dilsey were still talking about T. P. and his father''s work. This Quentin is Miss Quentin, a baby. Roskus says "That''s three" and "two years ago", which gives 1912.'
+
+- id: p395
+  paragraph: 395
+  before: "...little, and you don’t want to hurt him.”"
+  starts_with: "You can't go"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'After Father''s death, 1912, kept away from the house'
+  to: 'Father''s funeral, 1912, watching the carriages'
+  memory: 'Father''s death'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'No clear link in the words. The time moves to the funeral, probably a day or more later. Dilsey keeps him to his side of the bed in one, and T. P. holds him back in the other.'
+
+- id: p398
+  paragraph: 398
+  before: "...at him. He laying in there. See him.”"
+  starts_with: "Come on, Luster"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'Father''s funeral, 1912, watching the carriages'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: low
+  last_heard:
+  heard_again:
+  note: 'No clear link in the words. T. P. shows Benjy the hearse, and Luster refuses to give him the ball.'
+
+- id: p399
+  paragraph: 399
+  before: "...got with it. You cant play no ball."
+  starts_with: "Frony and T. P."
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The evening of Damuddy''s death, 1898, at Dilsey''s house'
+  memory: 'Damuddy''s death'
+  trigger: 'I going to take this here ball down home'
+  answer: 'playing in the dirt by the door'
+  trigger_type: place
+  confidence: low
+  last_heard:
+  heard_again:
+  note: 'Luster is heading home, and the next words are at the door of that house. The children had been walking to it at p338. Sixty paragraphs and three other times have come between.'
+
+- id: p408
+  paragraph: 408
+  before: "...“They moaned two days on Sis Beulah Clay.”"
+  starts_with: "They moaned at"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The evening of Damuddy''s death, 1898, at Dilsey''s house'
+  to: 'After Roskus''s death, date uncertain, at Dilsey''s house'
+  memory: 'Roskus''s death'
+  trigger: 'They moaned two days on Sis Beulah Clay'
+  answer: 'They moaned at Dilsey''s house'
+  trigger_type: sound
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Frony explains what a funeral is, and Benjy hears one. That it is for Roskus is a reading: Luster says only "pappy" at p413, and is afraid of meeting him in the barn.'
+
+- id: p409
+  paragraph: 409
+  before: "...steps. Then Dilsey stopped and we stopped."
+  starts_with: "Oh.\" Caddy said"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'After Roskus''s death, date uncertain, at Dilsey''s house'
+  to: 'The evening of Damuddy''s death, 1898, at Dilsey''s house'
+  memory: 'Damuddy''s death'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'No link in the words just before. Caddy''s "Oh" answers Frony at p407, as if nothing had come between.'
+
+- id: p412
+  paragraph: 412
+  before: "...“Tell them what.” Caddy said."
+  starts_with: "Dilsey moaned, and"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The evening of Damuddy''s death, 1898, at Dilsey''s house'
+  to: 'After Roskus''s death, date uncertain, at Dilsey''s house'
+  memory: 'Roskus''s death'
+  trigger: 'Tell them what'
+  answer: 'Dilsey moaned'
+  trigger_type: sound
+  confidence: medium
+  last_heard: 'Blue howled under the kitchen steps'
+  heard_again: 'Blue howled under the steps'
+  note: 'Caddy asks what they were told not to tell, and the next words answer her. The howling dog comes back too, so this may be the same moment or another like it.'
+
+- id: p414
+  paragraph: 414
+  before: "...night, waving his arms in the barn."
+  starts_with: "I like to know"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'After Roskus''s death, date uncertain, at Dilsey''s house'
+  to: 'The evening of Damuddy''s death, 1898, at Dilsey''s house'
+  memory: 'Damuddy''s death'
+  trigger: 'I aint going down there'
+  answer: 'I like to know why not'
+  trigger_type: sound
+  confidence: medium
+  last_heard: 'White folks dont have funerals'
+  heard_again: 'White folks dies too'
+  note: 'Frony is answering Caddy, but her words also answer Luster, who has just refused to go to the barn.'
+
+- id: p416
+  paragraph: 416
+  before: "...her and the buzzards came and undressed her.”"
+  starts_with: "The bones rounded"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The evening of Damuddy''s death, 1898, at Dilsey''s house'
+  to: 'The night of Father''s death, 1912'
+  memory: 'Father''s death'
+  trigger: 'Nancy fell in the ditch'
+  answer: 'The bones rounded out of the ditch'
+  trigger_type: sight
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'The most violent leap so far has no italics. The bones come first, and the text returns to them at p439. Either the memory opens with its ending, as the letter does, or this is Benjy at the edge of sleep before the room comes back.'
+
+- id: p442
+  paragraph: 442
+  before: "...and slow and heavy out of the ditch."
+  starts_with: "I had it when"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The night of Father''s death, 1912'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'T. P. lay down in the ditch'
+  answer: 'we was down here before'
+  trigger_type: place
+  confidence: high
+  last_heard: 'I had it when we was down here this morning'
+  heard_again: 'I had it when we was down here before'
+  note: 'Benjy is down by the ditch or the branch in both. Luster repeats what he said at p161 about the hole in his pocket, so what he had is the quarter.'
+
+- id: p443
+  paragraph: 443
+  before: "...right here and showed it to you."
+  starts_with: "Do you think buzzards"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The evening of Damuddy''s death, 1898, at Dilsey''s house'
+  memory: 'Damuddy''s death'
+  trigger: 'where the buzzards ate Nancy'
+  answer: 'buzzards are going to undress Damuddy'
+  trigger_type: sight
+  confidence: high
+  last_heard: 'the buzzards came and undressed her'
+  heard_again: 'buzzards are going to undress Damuddy'
+  note: 'The buzzards cross from one memory to the other, with one paragraph of 1928 between them. Caddy goes on from what she said at p415.'
+
+- id: p470
+  paragraph: 470
+  before: "...up and we went on around the kitchen."
+  starts_with: "When we looked around"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The evening of Damuddy''s death, 1898, at Dilsey''s house'
+  to: 'Caddy''s wedding, April 1910, outside the house'
+  memory: 'Caddy''s wedding'
+  trigger: 'we went on around the kitchen'
+  answer: 'When we looked around the corner'
+  trigger_type: place
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'They go round the kitchen in one and look round a corner in the other. This is where the wedding begins; p236 was its end.'
+
+- id: p477
+  paragraph: 477
+  before: "...said. I got all I can tend to."
+  starts_with: "A snake crawled"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'Caddy''s wedding, April 1910, outside the house'
+  to: 'The evening of Damuddy''s death, 1898, outside the house'
+  memory: 'Damuddy''s death'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: low
+  last_heard:
+  heard_again:
+  note: 'No clear link in the words. Dilsey wants Benjy kept out of sight, and Caddy wants the others to be quiet.'
+
+- id: p478
+  paragraph: 478
+  before: "...Caddy said to be quiet, like father said."
+  starts_with: "You aint got to"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The evening of Damuddy''s death, 1898, outside the house'
+  to: 'Caddy''s wedding, April 1910, outside the house'
+  memory: 'Caddy''s wedding'
+  trigger: 'Caddy said to be quiet'
+  answer: 'You aint got to start bellering now'
+  trigger_type: sound
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'Caddy asks for quiet in one night, and T. P. asks for it in the other.'
+
+- id: p481
+  paragraph: 481
+  before: "...aint nobody bothering us. You be quiet, now."
+  starts_with: "We stopped under"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'Caddy''s wedding, April 1910, outside the house'
+  to: 'The evening of Damuddy''s death, 1898, under the parlor window'
+  memory: 'Damuddy''s death'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: low
+  last_heard:
+  heard_again:
+  note: 'No clear link in the words. Both groups are making for the same window.'
+
+- id: p488
+  paragraph: 488
+  before: "...“They haven’t started yet.” Caddy said."
+  starts_with: "They getting ready"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The evening of Damuddy''s death, 1898, under the parlor window'
+  to: 'Caddy''s wedding, April 1910, at the parlor window'
+  memory: 'Caddy''s wedding'
+  trigger: 'They haven’t started yet'
+  answer: 'They getting ready to start'
+  trigger_type: sound
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Caddy waits for a party that is a funeral, and T. P. waits for the wedding.'
+
+- id: p491
+  paragraph: 491
+  before: "...the box and see is they started.”"
+  starts_with: "They haven't started because"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'Caddy''s wedding, April 1910, at the parlor window'
+  to: 'The evening of Damuddy''s death, 1898, under the parlor window'
+  memory: 'Damuddy''s death'
+  trigger: 'see is they started'
+  answer: 'They haven’t started because the band hasn’t come yet'
+  trigger_type: sound
+  confidence: high
+  last_heard: 'They haven’t started yet'
+  heard_again: 'They haven’t started because the band hasn’t come yet'
+  note: 'Caddy goes on from her own sentence at p487, and seems to answer T. P.'
+
+- id: p505
+  paragraph: 505
+  before: "...“What you seeing.” Frony whispered."
+  starts_with: "I saw them"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The evening of Damuddy''s death, 1898, under the parlor window'
+  to: 'Caddy''s wedding, April 1910, at the parlor window'
+  memory: 'Caddy''s wedding'
+  trigger: 'What you seeing'
+  answer: 'Then I saw Caddy, with flowers in her hair'
+  trigger_type: sight
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Frony asks what Caddy can see from the tree, and Benjy answers with what he sees through the window: Caddy as a bride.'
