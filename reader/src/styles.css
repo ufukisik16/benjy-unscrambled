@@ -177,14 +177,130 @@ header .source {
   font-style: italic;
 }
 
+/* The contents page */
+
+.contents {
+  margin: 1.5rem 0 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+h3 {
+  margin: 0;
+  font-size: inherit;
+  font-style: italic;
+  font-weight: normal;
+}
+
+.contents .column {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-style: italic;
+  text-align: right;
+}
+
+.contents ul {
+  list-style: none;
+}
+
+.contents button {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+  text-align: left;
+}
+
+.contents button:focus-visible {
+  outline-offset: 0;
+}
+
+.contents button:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contents [aria-current] .name {
+  font-style: italic;
+}
+
+.leader {
+  flex: 1;
+  min-width: 1.5rem;
+  height: 2px;
+  margin: 0 0.5rem;
+  background: radial-gradient(circle, var(--quiet) 0.8px, transparent 1.1px) 100% 0 / 0.5rem 2px;
+}
+
+/* The running head, while one memory is followed */
+
+.running-head {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper);
+  line-height: 1.25;
+}
+
+.running-head div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: calc(var(--measure) + var(--gutter) + 1.25rem);
+  min-height: 2.75rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 0 var(--gutter);
+}
+
+.running-head p {
+  font-family: var(--display);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.running-head button {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0;
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.running-head button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 30rem) {
+  .running-head p {
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+/* Only a place for the keyboard to go on from. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+html:has(.running-head) {
+  --covered: 2.75rem;
+  scroll-padding-top: calc(2.75rem + 1px);
+}
+
 /* The text. The left gutter holds the markers. */
 
 main {
   position: relative;
   max-width: calc(var(--measure) + var(--gutter) + 1.25rem);
   margin: 0 auto;
-  /* Room to scroll the last shift above the sheet. */
-  padding: 0 1.25rem 60vh var(--gutter);
+  /* Room to keep any line at any height when a followed memory shortens the page, and to scroll
+     the last shift above the sheet. */
+  padding: 0 1.25rem 90vh var(--gutter);
 }
 
 main > p {
@@ -192,16 +308,42 @@ main > p {
   text-indent: 1.4em;
 }
 
-main > p:first-child {
+main > .opening,
+main > .continued {
   text-indent: 0;
 }
 
-main > p:first-child::first-letter {
+main > .opening::first-letter {
   float: left;
   padding: 0.03em 0.07em 0 0;
   font-family: var(--display);
   font-size: 5.3em;
   line-height: 0.8;
+}
+
+/* A break in the followed memory: the editor's words, between hairlines that do not quite meet. */
+
+.seam {
+  --rule: linear-gradient(var(--quiet), var(--quiet));
+  margin: 3rem 0;
+  padding: 1.4rem 0 1.5rem;
+  background:
+    var(--rule) 0 0 / 58% 1px no-repeat,
+    var(--rule) 100% 4px / 39% 1px no-repeat,
+    var(--rule) 0 100% / 34% 1px no-repeat,
+    var(--rule) 100% calc(100% - 4px) / 63% 1px no-repeat;
+  color: var(--quiet);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.seam > p {
+  font-style: italic;
+  text-wrap: balance;
+}
+
+.seam dl {
+  margin-top: 0.2rem;
 }
 
 mark,
@@ -374,7 +516,15 @@ dd {
 .controls {
   display: flex;
   flex: none;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.controls .follow {
+  flex: 1 0 100%;
+  /* On a sheet the reading scrolls underneath. */
+  border-top: 1px solid var(--quiet);
+  text-align: left;
 }
 
 .controls button {
@@ -450,7 +600,6 @@ html:has(.panel) {
 
   main {
     padding-top: 2rem;
-    padding-bottom: 8rem;
   }
 
   .panel {
@@ -460,7 +609,7 @@ html:has(.panel) {
     bottom: auto;
     left: calc(100% + 0.75rem);
     width: 17rem;
-    max-height: calc(100vh - 2rem);
+    max-height: calc(100vh - 2rem - var(--covered, 0px));
     border: 0;
     background: none;
   }
@@ -468,6 +617,10 @@ html:has(.panel) {
   .reading,
   .controls {
     padding: 0;
+  }
+
+  .controls .follow {
+    border-top: 0;
   }
 }
 

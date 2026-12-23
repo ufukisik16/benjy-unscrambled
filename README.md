@@ -31,6 +31,18 @@ The reader shows the tagged part of the section as a page of a book. A mark in t
 
 Select a mark to see the words that link the two moments, the two times and the note; press Escape to close. The linking words are underlined in the text, and words that return from earlier have a dashed line.
 
+### Follow one memory
+
+Each memory is cut into stretches, and other times lie between them. To read one memory alone, choose it in the list on the title page, or select a mark and choose "Follow". The page then shows only that memory's stretches, in Faulkner's order.
+
+- Between two stretches, a short note says what cut in, for how many paragraphs, and which words return.
+- Previous and Next go only to the shifts into that memory.
+- "Return to the whole passage", or Escape when no reading is open, brings back the full text at the same place.
+
+The `memory` field in `data/shifts.yaml` drives this. Shifts with the same `memory` are shown as one, so spell it the same way each time. A shift with no `memory` can't be followed, and the notes call it "another time". The text before the first shift belongs to the memory of any shift whose `to` is the same as the first shift's `from`.
+
+### Start it
+
 You need uv and [Node.js](https://nodejs.org/) 20.19 or later (on version 22, 22.12 or later). Run `uv run benjy.py extract` first if you haven't yet.
 
 ```sh

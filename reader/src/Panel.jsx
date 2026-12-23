@@ -1,3 +1,5 @@
+import { count } from './memories.js'
+
 const DRAFT = 'Draft, unchecked'
 
 export function isDraft(shift) {
@@ -13,7 +15,7 @@ function heardAgain({ last_heard_at: last, heard_again_at: again }) {
   if (!last || !again || again.paragraph < last.paragraph) return 'Heard again'
   const between = again.paragraph - last.paragraph
   if (between === 0) return 'Heard again, in the same paragraph'
-  return `Heard again, ${between} ${between === 1 ? 'paragraph' : 'paragraphs'} later`
+  return `Heard again, ${count(between, 'paragraph')} later`
 }
 
 function Quotation({ label, kind, words }) {
@@ -27,7 +29,28 @@ function Quotation({ label, kind, words }) {
   )
 }
 
-export default function Panel({ ref, shift, position, total, onStep, onClose }) {
+/** The words that were cut off and come back, if the reading names them. */
+export function Returning({ shift }) {
+  if (!shift.last_heard || !shift.heard_again) return null
+  return (
+    <div className="returning">
+      <Quotation label="Last heard" kind="echo" words={shift.last_heard} />
+      <Quotation label={heardAgain(shift)} kind="echo" words={shift.heard_again} />
+    </div>
+  )
+}
+
+export default function Panel({
+  ref,
+  shift,
+  position,
+  total,
+  isFirst,
+  isLast,
+  onFollow,
+  onStep,
+  onClose,
+}) {
   const draft = isDraft(shift)
   const note = draft ? shift.note.slice(DRAFT.length).replace(/^[\s.,:;]+/, '') : shift.note
   const kind = [
@@ -66,22 +89,22 @@ export default function Panel({ ref, shift, position, total, onStep, onClose }) 
           </dl>
         )}
         {kind.length > 0 && <p className="quiet">{kind.join(' · ')}</p>}
-        {shift.last_heard && shift.heard_again && (
-          <div className="returning">
-            <Quotation label="Last heard" kind="echo" words={shift.last_heard} />
-            <Quotation label={heardAgain(shift)} kind="echo" words={shift.heard_again} />
-          </div>
-        )}
+        <Returning shift={shift} />
         {draft && <p className="draft">Unchecked draft</p>}
         {note && <p className="note">{note}</p>}
       </div>
       <div className="controls">
+        {onFollow && (
+          <button type="button" className="follow" onClick={onFollow}>
+            Follow {shift.memory}
+          </button>
+        )}
         {/* aria-disabled, unlike disabled, keeps the keyboard focus at the first and last shift. */}
         <button
           type="button"
           data-step="-1"
           aria-label="Previous shift"
-          aria-disabled={position === 1}
+          aria-disabled={isFirst}
           onClick={() => onStep(-1)}
         >
           Previous
@@ -90,7 +113,7 @@ export default function Panel({ ref, shift, position, total, onStep, onClose }) 
           type="button"
           data-step="1"
           aria-label="Next shift"
-          aria-disabled={position === total}
+          aria-disabled={isLast}
           onClick={() => onStep(1)}
         >
           Next

@@ -23,24 +23,28 @@ function isSheet(panel) {
   return getComputedStyle(panel).position === 'fixed'
 }
 
-/** Put a margin panel level with its shift, or higher if it would run off the screen. */
-export function placePanel(panel, marker) {
+/**
+ * Put a margin panel level with its shift, or higher if it would run off the screen. `covered` is
+ * the height of the running head, which hides the top of the screen.
+ */
+export function placePanel(panel, marker, covered = 0) {
   if (isSheet(panel)) return
   const origin = panel.offsetParent?.getBoundingClientRect().top ?? 0
   const { top, bottom } = marker.getBoundingClientRect()
   let place = top
-  if (bottom > 0 && top < window.innerHeight) {
-    place = Math.max(GAP, Math.min(top, window.innerHeight - panel.offsetHeight - GAP))
+  if (bottom > covered && top < window.innerHeight) {
+    place = Math.max(covered + GAP, Math.min(top, window.innerHeight - panel.offsetHeight - GAP))
   }
   // Only the wide layout reads this, so it cannot displace the sheet after a resize.
   panel.style.setProperty('--level', `${place - origin}px`)
 }
 
-/** Scroll only as far as needed to keep the marker clear of a panel at the bottom. */
-export function bringIntoView(marker, panel) {
-  if (!isSheet(panel)) return
+/** Scroll only as far as needed to keep the marker clear of a sheet and of the running head. */
+export function bringIntoView(marker, panel, covered = 0) {
+  const sheet = isSheet(panel)
+  if (!sheet && !covered) return
   const { top, bottom } = marker.getBoundingClientRect()
-  const hidden = bottom - (panel.getBoundingClientRect().top - GAP)
+  const hidden = sheet ? bottom - (panel.getBoundingClientRect().top - GAP) : 0
   if (hidden > 0) window.scrollBy(0, hidden)
-  else if (top < 0) window.scrollBy(0, top - GAP)
+  else if (top < covered) window.scrollBy(0, top - covered - GAP)
 }
