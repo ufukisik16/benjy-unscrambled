@@ -1,0 +1,91 @@
+# Help for each memory the reader can follow, shown only when someone asks for it.
+# Events are listed in the order they happened. `paragraphs` says where the text tells each one,
+# with more than one number if it is told more than once.
+
+- memory: The present
+  summary: "On Benjy's thirty-third birthday, Luster minds him and hunts for a lost quarter, because he wants to go to the show tonight."
+  events:
+    - what: "Benjy watches the golfers through the fence and moans when they go away."
+      paragraphs: [1]
+    - what: "At the broken place in the fence, he snags on the nail."
+      paragraphs: [9]
+    - what: "Luster gives him a jimson weed to hold."
+      paragraphs: [39]
+    - what: "They pass the carriage house and go through the empty barn."
+      paragraphs: [69]
+    - what: "At the branch, Luster asks the people washing there about his quarter."
+      paragraphs: [134]
+    - what: "Luster finds a golf ball in the water and hides it from the golfers."
+      paragraphs: [163]
+    - what: "One of them calls “Caddie”, and Benjy moans again."
+      paragraphs: [176]
+    - what: "Luster takes off Benjy's shoes and sends him into the water to play."
+      paragraphs: [185]
+    - what: "They leave to look for the quarter again."
+      paragraphs: [233]
+
+- memory: The letter
+  summary: "Two days before Christmas, Caddy and Benjy take a letter from Uncle Maury to Mrs Patterson, and nobody must see them. Caddy thinks it is a Christmas surprise."
+  events:
+    - what: "Benjy wants to go out in the cold. Uncle Maury talks Mother into it."
+      paragraphs: [12]
+    - what: "He waits with Versh at the cold gate."
+      paragraphs: [31]
+    - what: "Caddy comes home from school and rubs his hands warm."
+      paragraphs: [35]
+    - what: "Uncle Maury wants Caddy to go out again, and she takes Benjy with her."
+      paragraphs: [49]
+    - what: "Mother calls him her poor baby. In the hall, Caddy tells him he is not."
+      paragraphs: [64]
+    - what: "Caddy frees him from the fence, and they stoop to cross the garden unseen."
+      paragraphs: [10]
+    - what: "They go round the barn and down to the branch, and she lets him carry the letter."
+      paragraphs: [122]
+    - what: "Caddy breaks the ice and holds a piece against his face."
+      paragraphs: [125]
+    - what: "She leaves him at Mrs Patterson's fence and takes the letter to the door."
+      paragraphs: [127]
+
+- memory: The cemetery drive
+  summary: "Mother takes flowers to the cemetery, with Benjy beside her in the old carriage. T. P. drives, and she is sure that something will happen."
+  events:
+    - what: "Dilsey puts Benjy in the carriage. Roskus cannot lift his arms, so T. P. will drive."
+      paragraphs: [70]
+    - what: "Dilsey gives Benjy a flower to hold."
+      paragraphs: [84]
+    - what: "Mother wants to go back to Miss Quentin, but is too frightened to let T. P. turn round."
+      paragraphs: [94]
+    - what: "They stop to see Jason in the square. He will not come with them."
+      paragraphs: [107]
+    - what: "Jason says that Uncle Maury is drawing on her for fifty."
+      paragraphs: [117]
+    - what: "They drive on. The memory stops before they reach the cemetery."
+      paragraphs: [120]
+
+- memory: Mrs Patterson's garden
+  summary: "Benjy brings Mrs Patterson another letter, this time without Caddy, and Mr Patterson gets it first."
+  events:
+    - what: "Mr Patterson sees Benjy at the fence. Mrs Patterson runs across the garden for the letter."
+      paragraphs: [128]
+    - what: "Mr Patterson climbs the fence and takes it."
+      paragraphs: [128]
+    - what: "Benjy sees Mrs Patterson's eyes again and runs down the hill."
+      paragraphs: [128]
+
+- memory: The branch
+  summary: "On the day of Damuddy's death in 1898, the children play in the branch. Caddy says she will run away, and Benjy cries until she tells him she will not."
+  events:
+    - what: "Caddy squats in the water and wets her dress. Versh says she will be whipped."
+      paragraphs: [188]
+    - what: "She takes the dress off. Quentin slaps her, and she falls in the water."
+      paragraphs: [207]
+    - what: "Caddy says she will run away and never come back, and Benjy cries."
+      paragraphs: [213]
+    - what: "She comes to him in the water and tells him she is not going to run away."
+      paragraphs: [214]
+    - what: "Roskus calls them to supper, and Caddy says it is not supper time yet."
+      paragraphs: [186, 219]
+    - what: "They wonder whether Jason will tell. Quentin wants to walk slowly, so that it will be dark."
+      paragraphs: [224]
+    - what: "They go up the hill, and Quentin stays down at the branch."
+      paragraphs: [235]
