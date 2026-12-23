@@ -50,6 +50,7 @@ const data = {
       id: 'p2b',
       to: 'Harvest morning',
       trigger_type: 'unclear',
+      confidence: 'low',
       at: { paragraph: 2, start: 24 },
     },
     {
@@ -162,7 +163,7 @@ test.each(['click', '{Enter}', ' '])('REQ-08: %j on a marker shows its reading',
   expect(others).toEqual([])
   expect(reading.getByText('from').nextElementSibling.textContent).toBe('Harvest morning')
   expect(reading.getByText('to').nextElementSibling.textContent).toBe('The winter wedding')
-  expect(reading.getByText('Sound · Medium confidence')).toBeTruthy()
+  expect(reading.getByText('Sound · Link: medium confidence')).toBeTruthy()
   expect(highlighted('.link')).toBe('The kettle hissed | Ring the bell')
   expect(highlighted('.echo')).toBe('')
   expect(document.activeElement).toBe(marker(1))
@@ -191,7 +192,8 @@ test('REQ-12: a leap without a link says so and leaves out blank fields', async 
   expect(reading.queryAllByRole('figure')).toEqual([])
   expect(reading.getByText('to').nextElementSibling.textContent).toBe('Harvest morning')
   expect(reading.queryByText('from')).toBeNull()
-  expect(reading.queryByText(/confidence|null/i)).toBeNull()
+  expect(reading.getByText('No link: low confidence')).toBeTruthy()
+  expect(reading.queryByText(/unclear|null/i)).toBeNull()
   expect(highlighted('')).toBe('')
 })
 

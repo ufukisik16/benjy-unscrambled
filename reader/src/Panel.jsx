@@ -45,9 +45,12 @@ export default function Panel({
   onStep,
   onClose,
 }) {
+  // The panel already says so where no link was found.
+  const linked = shift.trigger_type !== 'unclear'
   const kind = [
-    shift.trigger_type && capitalise(shift.trigger_type),
-    shift.confidence && `${capitalise(shift.confidence)} confidence`,
+    linked && shift.trigger_type && capitalise(shift.trigger_type),
+    // This is about the words only. Doubts about the scene or its date are in the note.
+    shift.confidence && `${linked ? 'Link' : 'No link'}: ${shift.confidence} confidence`,
   ].filter(Boolean)
 
   return (

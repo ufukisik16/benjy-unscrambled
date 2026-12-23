@@ -85,7 +85,7 @@ Open `data/shifts.yaml` beside your copy of the novel. Each entry shows where an
 | `trigger` | The words that set off the shift, quoted from the text before it. |
 | `answer` | The words after the shift that the trigger links to, quoted. |
 | `trigger_type` | `touch`, `sound`, `smell`, `sight`, `name`, `place` or `unclear`. |
-| `confidence` | `high`, `medium` or `low`. |
+| `confidence` | `high`, `medium` or `low`: how sure you are that the words link the two moments or, for `unclear`, that nothing in the words does. Put doubts about the scene or its date in the `note`. |
 | `last_heard`, `heard_again` | For words that return, such as a sentence that was cut off: the quotation from before the shift, and the one from after it. Fill in both or neither. |
 | `note` | Anything else. |
 
