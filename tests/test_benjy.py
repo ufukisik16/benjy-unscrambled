@@ -128,9 +128,13 @@ def test_candidates_are_ten_located_and_blank(tagged):
         "is_shift": None,
         "from": None,
         "to": None,
+        "memory": None,
         "trigger": None,
+        "answer": None,
         "trigger_type": None,
         "confidence": None,
+        "last_heard": None,
+        "heard_again": None,
         "note": None,
     }
 
@@ -175,11 +179,24 @@ def test_rerun_keeps_the_tag_file(tagged, capsys):
 # REQ-04
 
 
-@pytest.mark.parametrize("field", ["trigger", "starts_with"])
+@pytest.mark.parametrize(
+    "field", ["trigger", "starts_with", "answer", "last_heard", "heard_again"]
+)
 def test_quotation_not_in_text_is_reported(tagged, capsys, field):
     fill("p3", **{field: "a purple walrus"})
     assert benjy.main(["check"]) == 1
     assert f'p3: {field} "a purple walrus" is not in' in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "field, other", [("last_heard", "heard_again"), ("heard_again", "last_heard")]
+)
+def test_returning_words_need_both_halves(tagged, capsys, field, other):
+    fill("p3", **{field: "kettle"})
+    assert benjy.main(["check"]) == 1
+    assert f"p3: {field} is filled but {other} is blank" in capsys.readouterr().out
+    fill("p3", **{other: "kettle"})
+    assert benjy.main(["check"]) == 0
 
 
 def test_quotations_ignore_case_spacing_and_curly_quotes(tagged):
@@ -207,6 +224,18 @@ def test_trigger_type_needs_a_trigger_unless_unclear(tagged, capsys):
     fill("p4", trigger_type="sound")
     assert benjy.main(["check"]) == 1
     assert "p4: trigger_type is sound but trigger is blank" in capsys.readouterr().out
+
+
+def test_answer_needs_a_trigger(tagged, capsys):
+    fill("p4", answer="kettle")
+    assert benjy.main(["check"]) == 1
+    assert "p4: answer is filled in but trigger is blank" in capsys.readouterr().out
+
+
+def test_signalled_by_cannot_be_blank(tagged, capsys):
+    fill("p4", signalled_by="")
+    assert benjy.main(["check"]) == 1
+    assert "p4: signalled_by is blank" in capsys.readouterr().out
 
 
 def test_blank_file_is_valid(tagged, capsys):
@@ -386,6 +415,7 @@ def quoted_at(data, place):
 def test_export_holds_the_passage_and_only_the_shifts(tagged):
     fill("p1", is_shift="no")
     fill("p2", is_shift="yes", trigger="hissed 2", trigger_type="sound", **{"from": "today", "to": "1910"})
+    fill("p2", memory="The bell", answer="bell 2", last_heard="hissed 1", heard_again="hissed 3")
     fill("p4", is_shift="yes")
     data = exported()
     # The eleventh paragraph begins the first passage after the ten candidates.
@@ -393,15 +423,23 @@ def test_export_holds_the_passage_and_only_the_shifts(tagged):
     assert [shift["id"] for shift in data["shifts"]] == ["p2", "p4"]
     assert data["shifts"][0] == {
         "id": "p2",
+        "signalled_by": "italics",
         "page": None,
         "from": "today",
         "to": "1910",
+        "memory": "The bell",
         "trigger": "hissed 2",
+        "answer": "bell 2",
         "trigger_type": "sound",
         "confidence": None,
+        "last_heard": "hissed 1",
+        "heard_again": "hissed 3",
         "note": None,
         "at": {"paragraph": 2, "start": 29},
         "trigger_at": {"paragraph": 2, "start": 13, "end": 21},
+        "answer_at": {"paragraph": 2, "start": 34, "end": 40},
+        "last_heard_at": {"paragraph": 1, "start": 13, "end": 21},
+        "heard_again_at": {"paragraph": 3, "start": 13, "end": 21},
     }
     assert data["shifts"][1]["trigger"] is None
     assert data["shifts"][1]["trigger_at"] is None
@@ -429,15 +467,24 @@ def test_export_prefers_the_italic_occurrence_of_a_shift(tagged):
     assert exported()["shifts"][0]["at"] == {"paragraph": 2, "start": 23}
 
 
-def test_export_marks_the_trigger_nearest_the_shift(tagged):
-    fill("p3", is_shift="yes", trigger="SHE  said")
-    fill("p4", is_shift="yes", trigger="ada's kettle")
+def test_export_marks_quotations_on_their_own_side_of_the_shift(tagged):
+    fill("p3", is_shift="yes", trigger="SHE  said", answer="ada's kettle")
+    fill("p3", last_heard="she said", heard_again="ada's kettle")
+    shift = exported()["shifts"][0]
+    # In paragraph 3 both quotations are nearer the shift, but on the wrong side of it.
+    assert [shift[f"{field}_at"]["paragraph"] for field in benjy.QUOTATIONS] == [2, 4, 2, 4]
+
+
+def test_export_marks_the_nearest_quotation_when_its_side_has_none(tagged):
+    fill("p3", is_shift="yes", trigger="now she said", answer="hissed 3")
+    fill("p1", is_shift="yes", trigger="she  SAID", answer="ada's kettle hissed 1")
     data = exported()
-    # In paragraph 3 the words follow the shift more closely than those that end paragraph 2.
-    assert data["shifts"][0]["trigger_at"]["paragraph"] == 3
-    assert quoted_at(data, data["shifts"][0]["trigger_at"]) == "she said"
-    assert data["shifts"][1]["trigger_at"]["paragraph"] == 4
-    assert quoted_at(data, data["shifts"][1]["trigger_at"]) == "Ada’s kettle"
+    first, third = data["shifts"]
+    assert first["trigger_at"]["paragraph"] == 1
+    assert quoted_at(data, first["trigger_at"]) == "she said"
+    assert quoted_at(data, first["answer_at"]) == "Ada’s kettle hissed 1"
+    assert third["trigger_at"]["paragraph"] == 2
+    assert quoted_at(data, third["answer_at"]) == "hissed 3"
 
 
 @pytest.mark.parametrize("trigger", ["hissed 12 times", "she said. Ada's kettle hissed 3"])

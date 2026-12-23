@@ -12,6 +12,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource/goudy-bookletter-1911": "^5.3.1",
+    "@fontsource/sorts-mill-goudy": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

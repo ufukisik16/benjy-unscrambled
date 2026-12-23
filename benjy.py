@@ -37,7 +37,28 @@ CATEGORIES = {
 }
 YES = ("yes", "true")
 NO = ("no", "false")
-READER_FIELDS = ["id", "page", "from", "to", "trigger", "trigger_type", "confidence", "note"]
+READER_FIELDS = [
+    "id",
+    "signalled_by",
+    "page",
+    "from",
+    "to",
+    "memory",
+    "trigger",
+    "answer",
+    "trigger_type",
+    "confidence",
+    "last_heard",
+    "heard_again",
+    "note",
+]
+# Each quotation, and whether its words are looked for before or after the shift.
+QUOTATIONS = {
+    "trigger": "before",
+    "answer": "after",
+    "last_heard": "before",
+    "heard_again": "after",
+}
 
 
 class Stop(Exception):
@@ -204,9 +225,13 @@ def format_candidate(passage):
   is_shift:       # yes or no
   from:
   to:
-  trigger:        # words quoted from the text
+  memory:         # a short name for the scene it moves to
+  trigger:        # words quoted from the text, before the shift
+  answer:         # words quoted from the text, after the shift
   trigger_type:   # {", ".join(CATEGORIES["trigger_type"])}
   confidence:     # {", ".join(CATEGORIES["confidence"])}
+  last_heard:     # if words return: where they were before the shift
+  heard_again:    # and where they come back after it
   note:
 """
 
@@ -298,12 +323,23 @@ def check_entry(entry, paragraphs, section):
     elif normalise(starts_with) not in paragraphs[number]:
         problems.append(f'starts_with "{starts_with}" is not in paragraph {number}')
 
+    for field in QUOTATIONS:
+        quotation = value_of(entry, field)
+        if quotation is not None and normalise(quotation) not in section:
+            problems.append(f'{field} "{quotation}" is not in the text')
+    for field, other in [("last_heard", "heard_again"), ("heard_again", "last_heard")]:
+        if value_of(entry, field) is not None and value_of(entry, other) is None:
+            problems.append(f"{field} is filled but {other} is blank")
+
     trigger = value_of(entry, "trigger")
     trigger_type = value_of(entry, "trigger_type")
-    if trigger is not None and normalise(trigger) not in section:
-        problems.append(f'trigger "{trigger}" is not in the text')
     if trigger is None and trigger_type not in (None, "unclear"):
         problems.append(f"trigger_type is {trigger_type} but trigger is blank")
+
+    if trigger is None and value_of(entry, "answer") is not None:
+        problems.append("answer is filled in but trigger is blank")
+    if value_of(entry, "signalled_by") is None:
+        problems.append("signalled_by is blank")
 
     is_shift = value_of(entry, "is_shift")
     if is_shift is not None and is_shift.lower() not in YES + NO:
@@ -459,10 +495,14 @@ def locate_shift(entry, paragraph):
     return starts[0]
 
 
-def locate_trigger(entry, at, paragraphs):
-    """Return (index, start, end) of the nearest occurrence, or None if it spans paragraphs."""
-    trigger = value_of(entry, "trigger")
-    if trigger is None:
+def locate_quotation(entry, field, at, paragraphs):
+    """Return (index, start, end) of the nearest occurrence on the field's side of the shift.
+
+    If there is none on that side, take the nearest on the other. Return None if the field is
+    blank or the words span paragraphs.
+    """
+    quotation = value_of(entry, field)
+    if quotation is None:
         return None
     texts = [paragraph_text(paragraph) for paragraph in paragraphs]
     offsets = [0]
@@ -471,10 +511,12 @@ def locate_trigger(entry, at, paragraphs):
     index, start = at
     shift = offsets[index] + start
 
-    def distance(match):
-        return max(match[0] - shift, shift - match[1] + 1, 0)
+    def preference(match):
+        start, end = match
+        on_its_side = end <= shift if QUOTATIONS[field] == "before" else start >= shift
+        return not on_its_side, max(start - shift, shift - end + 1, 0)
 
-    start, end = min(find_quotation(trigger, " ".join(texts)), key=distance)
+    start, end = min(find_quotation(quotation, " ".join(texts)), key=preference)
     index = bisect.bisect_right(offsets, start) - 1
     if end > offsets[index] + len(texts[index]):
         return None
@@ -500,15 +542,16 @@ def export_shift(entry, at, paragraphs, end):
         "paragraph": paragraphs[index]["number"],
         "start": javascript_index(paragraphs[index], start),
     }
-    shift["trigger_at"] = None
-    found = locate_trigger(entry, at, paragraphs)
-    if found and found[0] < end:
-        index, start, stop = found
-        shift["trigger_at"] = {
-            "paragraph": paragraphs[index]["number"],
-            "start": javascript_index(paragraphs[index], start),
-            "end": javascript_index(paragraphs[index], stop),
-        }
+    for field in QUOTATIONS:
+        shift[f"{field}_at"] = None
+        found = locate_quotation(entry, field, at, paragraphs)
+        if found and found[0] < end:
+            index, start, stop = found
+            shift[f"{field}_at"] = {
+                "paragraph": paragraphs[index]["number"],
+                "start": javascript_index(paragraphs[index], start),
+                "end": javascript_index(paragraphs[index], stop),
+            }
     return shift
 
 

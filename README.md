@@ -26,7 +26,12 @@ To run the tests: `uv run pytest -q`.
 
 ## Open the reader
 
-The reader shows the tagged part of the section as a plain page. A mark in the margin shows where a shift begins. Select it to see the trigger, the two times and the note; press Escape to close.
+The reader shows the tagged part of the section as a page of a book. A mark in the margin shows where a shift begins. There are two kinds:
+
+- **Two whole palings, in ink:** the shift is set in italics (`signalled_by: italics`).
+- **A broken paling, in dark red:** the text gives no such sign (`signalled_by: none`).
+
+Select a mark to see the words that link the two moments, the two times and the note; press Escape to close. The linking words are underlined in the text, and words that return from earlier have a dashed line.
 
 You need uv and [Node.js](https://nodejs.org/) 20.19 or later (on version 22, 22.12 or later). Run `uv run benjy.py extract` first if you haven't yet.
 
@@ -50,12 +55,16 @@ Open `data/shifts.yaml` beside your copy of the novel. Each entry shows where an
 | `page` | Optional. Where the passage is in your own edition. It isn't checked. |
 | `is_shift` | `yes` if the time changes here, `no` if it doesn't. This marks the entry as judged. |
 | `from`, `to` | The two times the shift joins. A date or a scene name both work. |
-| `trigger` | The words that set off the shift, quoted from anywhere in the section. |
+| `memory` | A short name for the scene the shift moves to, the same each time that scene returns. |
+| `trigger` | The words that set off the shift, quoted from the text before it. |
+| `answer` | The words after the shift that the trigger links to, quoted. |
 | `trigger_type` | `touch`, `sound`, `smell`, `sight`, `name`, `place` or `unclear`. |
 | `confidence` | `high`, `medium` or `low`. |
+| `last_heard`, `heard_again` | For words that return, such as a sentence that was cut off: the quotation from before the shift, and the one from after it. Fill in both or neither. |
 | `note` | Anything else. |
 
 - `unclear` is a real answer. It needs no `trigger`, and it does not count as a quoted trigger.
+- If a quotation occurs more than once, the reader marks the nearest one on its own side of the shift.
 - Capitals, spacing and curly or straight quotation marks don't matter in a quotation.
 - If a value contains a colon or quotation marks, wrap the whole value in single quotes and double any apostrophe inside it: `'"It''s late," she said'`.
 
@@ -73,7 +82,7 @@ If you notice a shift that isn't listed, add it between the others. This example
   is_shift: yes
 ```
 
-Use `signalled_by: none`, or `italics` for an italic passage beyond the first ten. `paragraph` is the number in `data/text/benjy.json`. Leave out `candidate: true`, which marks the original ten. Your own shifts are checked but are not part of the score out of ten.
+Use `signalled_by: none`, or `italics` for an italic passage beyond the first ten. The reader uses it to choose the mark. `paragraph` is the number in `data/text/benjy.json`. Leave out `candidate: true`, which marks the original ten. Your own shifts are checked but are not part of the score out of ten.
 
 Tag before you consult scholars' timelines, so that the readings are your own. Compare them afterwards.
 
@@ -82,3 +91,5 @@ Tag before you consult scholars' timelines, so that the readings are your own. C
 The text comes from [Project Gutenberg #75170](https://www.gutenberg.org/ebooks/75170). It is in the public domain in the United States. Other countries differ, so check the law where you are.
 
 The novel's text is not in this repository. `extract` downloads it to `data/text/`, which git ignores. The reader's export goes there too. Only short quotations that locate each passage are included.
+
+The reader's typefaces, Sorts Mill Goudy and Goudy Bookletter 1911, are under the SIL Open Font License and are bundled with the page.
