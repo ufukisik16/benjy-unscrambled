@@ -37,6 +37,32 @@ const data = {
     leap('f', 7, 0, 'The storm', 'Today', 'The present'),
   ],
 }
+const helped = {
+  ...data,
+  memories: [
+    {
+      name: 'The gate',
+      summary: 'A gate bangs in a storm.',
+      events: [
+        { what: 'He goes back for a hat.', paragraphs: [3] },
+        { what: 'He shouts about the gate.', paragraphs: [2, 6] },
+      ],
+    },
+  ],
+}
+const inOrder = {
+  ...data,
+  memories: [
+    {
+      name: 'The gate',
+      summary: 'A gate bangs in a storm.',
+      events: [
+        { what: 'He shouts.', paragraphs: [2] },
+        { what: 'He goes back.', paragraphs: [3] },
+      ],
+    },
+  ],
+}
 
 const button = (name) => screen.getByRole('button', { name })
 const marker = (number) => button(new RegExp(`^Shift ${number} of 6, `))
@@ -45,7 +71,15 @@ const shownText = () => [...document.querySelectorAll('main > p')].map((p) => p.
 const seams = () => screen.getAllByRole('note').map((seam) => seam.textContent)
 const follow = (name) => user.click(button(new RegExp(`^${name}, `)))
 
+const control = () => screen.queryByRole('button', { name: 'What happens' })
+const askForHelp = async (withHelp = helped) => {
+  rerender(<App data={withHelp} />)
+  await follow('The gate')
+  await user.click(control())
+}
+
 let user
+let rerender
 beforeEach(() => {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -55,7 +89,7 @@ beforeEach(() => {
   Element.prototype.scrollIntoView = vi.fn()
   window.scrollBy = vi.fn()
   user = userEvent.setup()
-  render(<App data={data} />)
+  ;({ rerender } = render(<App data={data} />))
 })
 afterEach(() => vi.restoreAllMocks())
 
@@ -195,4 +229,101 @@ test('REQ-13: the panel is placed after the page scrolls its mark clear of the r
   await user.click(marker(2))
   expect(order).toContain('scroll')
   expect(order.at(-1)).toBe('place')
+})
+
+test('REQ-15: closed, following a memory with help adds only its control', async () => {
+  await follow('The gate')
+  const closed = screen.getByRole('main').innerHTML
+  expect(control()).toBeNull()
+  rerender(<App data={helped} />)
+  expect(control().getAttribute('aria-expanded')).toBe('false')
+  expect(panel()).toBeNull()
+  expect(screen.getByRole('main').innerHTML).toBe(closed)
+  expect(screen.getByRole('region').textContent).toBe(
+    'The gateWhat happensReturn to the whole passage',
+  )
+  // This memory has no help.
+  await follow('The present')
+  expect(control()).toBeNull()
+})
+
+test('REQ-15: open, it gives the summary and each event with its places in the telling', async () => {
+  await askForHelp()
+  expect(control().getAttribute('aria-expanded')).toBe('true')
+  const help = screen.getByRole('complementary', { name: 'What happens in the gate' })
+  expect(help.querySelector('.reading > p').textContent).toBe('A gate bangs in a storm.')
+  expect(help.querySelector('.column').textContent).toBe('told')
+  expect(within(help).getAllByRole('button').map((element) => element.textContent)).toEqual([
+    '1 He goes back for a hat. Told 2nd.2',
+    'first, ',
+    '3',
+    'Close',
+  ])
+  expect(within(help).getAllByRole('listitem')[1].textContent).toBe(
+    '2 He shouts about the gate.first, 3',
+  )
+  expect(shownText()).toEqual([texts[1], texts[2], texts[5]])
+})
+
+test('REQ-15: a memory told in order says so and has no column', async () => {
+  await askForHelp(inOrder)
+  expect(panel().textContent).toContain('Told in the order it happened.')
+  expect(panel().querySelector('.column, .place')).toBeNull()
+  expect(button('1 He shouts.')).toBeTruthy()
+})
+
+test.each([
+  [/^1 He goes back for a hat\. ?Told 2nd\.$/, 3],
+  ['Go to where it is told, 1st', 2],
+  ['Go to where it is told, 3rd', 6],
+])('REQ-15: %s goes to paragraph %i and leaves the help open', async (name, paragraph) => {
+  await askForHelp()
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(40)
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function () {
+    const top = this.dataset?.paragraph === String(paragraph) ? 900 : 0
+    return { top, bottom: top }
+  })
+  window.scrollBy.mockClear()
+  await user.click(button(name))
+  // Below the running head, with a gap.
+  expect(window.scrollBy.mock.calls).toEqual([[0, 844]])
+  expect(document.activeElement.dataset.paragraph).toBe(String(paragraph))
+  expect(panel().id).toBe('help')
+})
+
+test('REQ-15: the help and a reading replace each other', async () => {
+  await askForHelp()
+  await user.click(marker(2))
+  expect(panel().getAttribute('aria-label')).toBe('Shift 2 of 6')
+  expect(control().getAttribute('aria-expanded')).toBe('false')
+  await user.click(control())
+  expect(panel().id).toBe('help')
+  expect(marker(2).getAttribute('aria-expanded')).toBe('false')
+  expect(document.activeElement).toBe(control())
+})
+
+test.each([
+  ['its Close button', () => user.click(button('Close'))],
+  ['the control', () => user.click(control())],
+  ['Escape', () => user.keyboard('{Escape}')],
+])('REQ-15: %s closes the help, and Escape then leaves the memory', async (_, close) => {
+  await askForHelp()
+  await user.click(button('Go to where it is told, 3rd'))
+  await close()
+  expect(panel()).toBeNull()
+  expect(document.activeElement).toBe(control())
+  expect(shownText()).toHaveLength(3)
+  await user.keyboard('{Escape}')
+  expect(shownText()).toEqual(texts)
+})
+
+test('REQ-15: the help is closed each time a memory is entered', async () => {
+  await askForHelp()
+  await follow('The gate')
+  expect(panel()).toBeNull()
+  await user.click(control())
+  await user.click(button('Return to the whole passage'))
+  expect(panel()).toBeNull()
+  await follow('The gate')
+  expect(panel()).toBeNull()
 })

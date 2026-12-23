@@ -51,6 +51,7 @@ def project(tmp_path, monkeypatch):
     monkeypatch.setattr(benjy, "PAGE", tmp_path / "data/text/page.html")
     monkeypatch.setattr(benjy, "TEXT", tmp_path / "data/text/benjy.json")
     monkeypatch.setattr(benjy, "TAGS", tmp_path / "data/shifts.yaml")
+    monkeypatch.setattr(benjy, "MEMORIES", tmp_path / "data/memories.yaml")
     monkeypatch.setattr(benjy, "READER", tmp_path / "data/text/reader.json")
     (tmp_path / "data/text").mkdir(parents=True)
 
@@ -522,3 +523,122 @@ def test_export_refuses_invalid_tags(tagged, capsys, value):
     assert output.out == ""
     assert output.err.count("\n") == 1
     assert benjy.READER.read_text("utf-8") == "earlier export"
+
+
+# REQ-15
+
+
+@pytest.fixture
+def remembered(tagged):
+    """The bell and the present take turns, each beginning within a paragraph."""
+    fill("p2", is_shift="yes", memory="The bell", **{"from": "today", "to": "1910"})
+    fill("p4", is_shift="yes", memory="The present", **{"from": "1910", "to": "today"})
+    fill("p5", is_shift="yes", memory="The bell", **{"from": "today", "to": "1910"})
+    fill("p6", is_shift="yes", memory="The present", **{"from": "1910", "to": "today"})
+
+
+HELP = """
+- memory: The bell
+  summary: "Ada rings a bell."
+  events:
+    - what: "Ada rings it."
+      paragraphs: [3]
+    - what: "Ada polishes it: no one hears."
+      paragraphs: [2, 5]
+"""
+
+
+def write_help(old="", new=""):
+    assert old in HELP
+    benjy.MEMORIES.write_text(HELP.replace(old, new, 1) if old else HELP, "utf-8")
+
+
+def test_help_is_optional(remembered):
+    assert benjy.main(["check"]) == 0
+    assert exported()["memories"] == []
+
+
+def test_export_holds_the_help(remembered):
+    write_help()
+    assert benjy.main(["check"]) == 0
+    assert exported()["memories"] == [
+        {
+            "name": "The bell",
+            "summary": "Ada rings a bell.",
+            "events": [
+                {"what": "Ada rings it.", "paragraphs": [3]},
+                {"what": "Ada polishes it: no one hears.", "paragraphs": [2, 5]},
+            ],
+        }
+    ]
+
+
+@pytest.mark.parametrize(
+    "old, new, problem",
+    [
+        ("The bell", "The bull", "The bull: memory is not one the reader can follow"),
+        ("The bell", "", "memories.yaml entry 1: memory is blank"),
+        ('"Ada rings a bell."', "", "The bell: summary is blank"),
+        ('"Ada rings a bell."', "[Ada, rings]", "The bell: summary should be a sentence"),
+        ('"Ada rings it."', "[Ada, rings]", "The bell: event 1: what should be a sentence"),
+        ('"Ada polishes it: no one hears."', '" "', "The bell: event 2: what is blank"),
+        ("      paragraphs: [3]\n", "", "The bell: event 1: paragraphs is blank"),
+        ("[3]", "[]", "The bell: event 1: paragraphs is blank"),
+        ("[3]", "3", "The bell: event 1: paragraphs should be a list of numbers"),
+        ("[2, 5]", "[2, 7]", "The bell: event 2: paragraph 7 is not in this memory's own"),
+        ("[2, 5]", "[2, 900]", "The bell: event 2: paragraph 900 is not in this memory's own"),
+        ("[2, 5]", "[2, 2]", "The bell: event 2: paragraph 2 is listed more than once"),
+    ],
+)
+def test_problem_in_the_help_is_reported(remembered, capsys, old, new, problem):
+    write_help(old, new)
+    capsys.readouterr()
+    assert benjy.main(["check"]) == 1
+    output = capsys.readouterr()
+    assert problem in output.out
+    assert "Problems to fix: 1\n" in output.err
+    assert benjy.main(["export"]) == 1
+    assert "memories.yaml has problems to fix: 1" in capsys.readouterr().err
+    assert not benjy.READER.exists()
+
+
+def test_memory_with_help_twice_is_reported(remembered, capsys):
+    benjy.MEMORIES.write_text(HELP + HELP, "utf-8")
+    assert benjy.main(["check"]) == 1
+    assert "The bell: memory is used more than once" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("text", ["- just words", "- memory: The bell\n  events: none"])
+def test_help_in_the_wrong_shape_gives_no_traceback(remembered, text):
+    benjy.MEMORIES.write_text(text, "utf-8")
+    assert benjy.main(["check"]) == 1
+
+
+def test_help_is_checked_as_far_as_possible_when_the_tags_have_problems(remembered, capsys):
+    fill("p3", starts_with="a purple walrus")
+    write_help('"Ada rings it."', "")
+    assert benjy.main(["check"]) == 1
+    output = capsys.readouterr().out
+    assert "a purple walrus" in output
+    assert "The bell: event 1: what is blank" in output
+
+
+def test_a_memory_has_the_paragraphs_the_reader_shows(remembered):
+    def paragraphs_of():
+        entries = benjy.load_tags()
+        return {
+            name: sorted(map(int, numbers))
+            for name, numbers in benjy.find_memory_paragraphs(entries, TWELVE).items()
+        }
+
+    # The passage opens in the present, and each shift comes after the paragraph's first words.
+    expected = {"The present": [1, 2, 4, 5, 6, 7, 8, 9, 10], "The bell": [2, 3, 4, 5, 6]}
+    assert paragraphs_of() == expected
+    # Quotation marks before a shift go with it, but words do not.
+    paragraphs = json.loads(json.dumps(TWELVE))
+    paragraphs[1]["runs"] = [roman(" “"), italic("Ring bell 2"), roman("” she said.")]
+    entries = benjy.load_tags()
+    assert "2" not in benjy.find_memory_paragraphs(entries, paragraphs)["The present"]
+    # An opening that no shift returns to belongs to no memory.
+    fill("p2", **{"from": "1928"})
+    assert paragraphs_of()["The present"] == expected["The present"][2:]

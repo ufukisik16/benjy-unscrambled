@@ -11,8 +11,10 @@
       paragraphs: [9]
     - what: "Luster gives him a jimson weed to hold."
       paragraphs: [39]
-    - what: "They pass the carriage house and go through the empty barn."
+    - what: "They pass the carriage house, where the carriage has a new wheel."
       paragraphs: [69]
+    - what: "They go through the empty barn."
+      paragraphs: [121]
     - what: "At the branch, Luster asks the people washing there about his quarter."
       paragraphs: [134]
     - what: "Luster finds a golf ball in the water and hides it from the golfers."
@@ -43,7 +45,7 @@
       paragraphs: [122]
     - what: "Caddy breaks the ice and holds a piece against his face."
       paragraphs: [125]
-    - what: "She leaves him at Mrs Patterson's fence and takes the letter to the door."
+    - what: "She leaves him at Mrs Patterson's fence and carries the letter through the flowers."
       paragraphs: [127]
 
 - memory: The cemetery drive
@@ -73,7 +75,7 @@
       paragraphs: [128]
 
 - memory: The branch
-  summary: "On the day of Damuddy's death in 1898, the children play in the branch. Caddy says she will run away, and Benjy cries until she tells him she will not."
+  summary: "On the day of Damuddy's death in 1898, the children play in the branch. Caddy says she will run away, and Benjy cries. Later she tells him she will not."
   events:
     - what: "Caddy squats in the water and wets her dress. Versh says she will be whipped."
       paragraphs: [188]

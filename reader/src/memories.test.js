@@ -1,6 +1,13 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { findStretches, followMemory, listMemories, nameInSentence } from './memories.js'
+import {
+  findStretches,
+  followMemory,
+  listMemories,
+  nameInSentence,
+  ordinal,
+  placeEvents,
+} from './memories.js'
 
 // Invented prose.
 const paragraphs = [
@@ -95,6 +102,22 @@ test('only an article changes case inside a sentence', () => {
   ])
 })
 
+test('events are placed by paragraph, and by the list within one paragraph', () => {
+  const places = (...paragraphs) => {
+    const { events, inOrder } = placeEvents(paragraphs.map((p) => ({ what: 'Tea', paragraphs: p })))
+    return [inOrder, ...events.map(({ tellings }) => tellings.map(({ place }) => place))]
+  }
+  expect(places([4], [4], [9])).toEqual([true, [1], [2], [3]])
+  expect(places([9], [4])).toEqual([false, [2], [1]])
+  expect(places([4], [12, 9])).toEqual([false, [1], [2, 3]])
+})
+
+test('ordinals have the right endings', () => {
+  expect([1, 2, 3, 4, 11, 12, 13, 21, 112].map(ordinal).join(' ')).toBe(
+    '1st 2nd 3rd 4th 11th 12th 13th 21st 112th',
+  )
+})
+
 // The novel's text is not in the repository, so this runs only where it has been extracted.
 const real = resolve(import.meta.dirname, '../../data/text/reader.json')
 describe.runIf(existsSync(real))('with the real data', () => {
@@ -113,5 +136,26 @@ describe.runIf(existsSync(real))('with the real data', () => {
       .slice(1)
       .map(({ interruptions }) => interruptions.reduce((sum, { paragraphs }) => sum + paragraphs, 0))
     expect(between).toEqual([0, 1, 53])
+  })
+
+  test('REQ-15: the letter opens with its sixth event, and Roskus calls 1st and 6th', () => {
+    const placesIn = (name) => {
+      const { events } = placeEvents(data.memories.find((memory) => memory.name === name).events)
+      return events.map(({ tellings }) => tellings.map(({ place }) => place))
+    }
+    expect(placesIn('The letter').findIndex(([place]) => place === 1)).toBe(5)
+    const roskus = data.memories
+      .find(({ name }) => name === 'The branch')
+      .events.findIndex(({ what }) => what.startsWith('Roskus calls'))
+    expect(placesIn('The branch')[roskus]).toEqual([1, 6])
+  })
+
+  test('REQ-15: every event is in a paragraph that its memory shows', () => {
+    const stretches = findStretches(data.paragraphs, data.shifts)
+    for (const { name, events } of data.memories) {
+      const shown = followMemory(stretches, name).stretches.flatMap(({ parts }) => parts)
+      const numbers = shown.map(({ number }) => number)
+      expect(numbers).toEqual(expect.arrayContaining(events.flatMap((event) => event.paragraphs)))
+    }
   })
 })

@@ -88,3 +88,28 @@ export function followMemory(stretches, name) {
     cutOffBy: stretches[places.at(-1) + 1] ?? null,
   }
 }
+
+/** A position in words, such as 1st or 12th. */
+export function ordinal(number) {
+  const tens = number % 100
+  const ending = tens > 10 && tens < 14 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[number % 10] ?? 'th')
+  return `${number}${ending}`
+}
+
+/**
+ * Give each event its places in the telling, counted from 1 in the order of the passage. Events
+ * told in one paragraph keep the order of the list. `inOrder` says the two orders are the same.
+ */
+export function placeEvents(events) {
+  const order = events
+    .flatMap(({ paragraphs }, index) => paragraphs.map((paragraph) => ({ index, paragraph })))
+    .sort((a, b) => a.paragraph - b.paragraph || a.index - b.index)
+    .map((telling, i) => ({ ...telling, place: i + 1 }))
+  return {
+    inOrder: order.length === events.length && order.every(({ index }, i) => index === i),
+    events: events.map(({ what }, i) => ({
+      what,
+      tellings: order.filter(({ index }) => index === i),
+    })),
+  }
+}

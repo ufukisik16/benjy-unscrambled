@@ -1,10 +1,11 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Paling, { isBroken } from './Paling.jsx'
 import Contents from './Contents.jsx'
+import Help from './Help.jsx'
 import Panel from './Panel.jsx'
 import Seam, { Ending } from './Seam.jsx'
 import Woodcut from './Woodcut.jsx'
-import { alignMarkers, bringIntoView, placePanel } from './layout.js'
+import { alignMarkers, bringIntoView, bringToTop, placePanel } from './layout.js'
 import { findStretches, followMemory, listMemories } from './memories.js'
 
 /** The quotations of a shift that can be marked in the text, and what each is marked as. */
@@ -86,10 +87,13 @@ export default function App({ data }) {
   const [selected, setSelected] = useState(null)
   // The followed memory, in an object so that choosing the same one again goes to its start.
   const [following, setFollowing] = useState(null)
+  // Whether the followed memory's help is open.
+  const [helping, setHelping] = useState(false)
   const markers = useRef([])
   const title = useRef(null)
   const head = useRef(null)
   const headName = useRef(null)
+  const helpControl = useRef(null)
   const text = useRef(null)
   const panel = useRef(null)
   // The step button to focus again once the panel has moved to the next shift.
@@ -100,6 +104,7 @@ export default function App({ data }) {
   const stretches = findStretches(paragraphs, shifts)
   const memories = listMemories(stretches)
   const followed = following && followMemory(stretches, following.name)
+  const help = following && data.memories?.find(({ name }) => name === following.name)
   const whole = paragraphs.map(({ number }) => ({ number, start: 0, end: Infinity }))
   const shown = followed ? followed.stretches : [{ parts: whole }]
   const leaps = followed
@@ -120,6 +125,23 @@ export default function App({ data }) {
     setSelected(null)
   }
 
+  function open(index) {
+    setHelping(false)
+    setSelected(index)
+  }
+
+  function toggleHelp() {
+    setSelected(null)
+    setHelping(!helping)
+    helpControl.current.focus({ preventScroll: true })
+  }
+
+  function goTo(paragraph) {
+    const words = text.current.querySelector(`[data-paragraph="${paragraph}"]`)
+    bringToTop(words, covered())
+    focusText(words)
+  }
+
   function step(by) {
     const next = leaps[leaps.indexOf(current) + by]
     if (!next) return
@@ -133,8 +155,8 @@ export default function App({ data }) {
   }
 
   /** Find something that both views show, and that is where the reader is looking. */
-  function findPlace(open) {
-    if (open !== null) return () => markers.current[open]
+  function findPlace(opened) {
+    if (opened !== null) return () => markers.current[opened]
     const top = covered()
     const focused = markers.current.indexOf(document.activeElement)
     if (focused >= 0 && isOnScreen(markers.current[focused])) return () => markers.current[focused]
@@ -160,12 +182,14 @@ export default function App({ data }) {
       top: find().getBoundingClientRect().top,
       focused: markers.current.indexOf(document.activeElement),
     }
+    setHelping(false)
     setFollowing(next)
   }
 
   function followFromStart(name) {
     arrival.current = 'start'
     setSelected(null)
+    setHelping(false)
     setFollowing({ name })
   }
 
@@ -235,15 +259,16 @@ export default function App({ data }) {
     const onKeyDown = (event) => {
       if (event.key !== 'Escape') return
       if (selected !== null) close()
+      else if (helping) toggleHelp()
       else changeView(null)
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [selected, following])
+  }, [selected, following, helping])
 
   const renderMarker = (shift) => {
     const index = shifts.indexOf(shift)
-    const open = index === selected
+    const isOpen = index === selected
     return (
       <button
         key={shift.id}
@@ -253,9 +278,9 @@ export default function App({ data }) {
         type="button"
         className="marker"
         aria-label={`Shift ${index + 1} of ${shifts.length}, ${isBroken(shift) ? 'without italics' : 'in italics'}`}
-        aria-expanded={open}
-        aria-controls={open ? 'reading' : undefined}
-        onClick={() => (open ? close() : setSelected(index))}
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? 'reading' : undefined}
+        onClick={() => (isOpen ? close() : open(index))}
       >
         <Paling broken={isBroken(shift)} />
       </button>
@@ -332,8 +357,25 @@ export default function App({ data }) {
             <p ref={headName} tabIndex={-1}>
               {following.name}
             </p>
-            <button type="button" onClick={() => changeView(null)}>
-              Return to the whole passage
+            {help && (
+              <button
+                ref={helpControl}
+                type="button"
+                aria-expanded={helping}
+                aria-controls={helping ? 'help' : undefined}
+                onClick={toggleHelp}
+              >
+                What happens
+              </button>
+            )}
+            {/* Here so that Tab goes from the control into it. */}
+            {help && helping && <Help memory={help} onGo={goTo} onClose={toggleHelp} />}
+            <button
+              type="button"
+              aria-label="Return to the whole passage"
+              onClick={() => changeView(null)}
+            >
+              Return<span className="rest"> to the whole passage</span>
             </button>
           </div>
         </section>

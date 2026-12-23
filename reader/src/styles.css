@@ -238,7 +238,7 @@ h3 {
   line-height: 1.25;
 }
 
-.running-head div {
+.running-head > div {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -249,14 +249,14 @@ h3 {
   padding: 0 1.25rem 0 var(--gutter);
 }
 
-.running-head p {
+.running-head > div > p {
   font-family: var(--display);
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.running-head button {
+.running-head > div > button {
   flex: none;
   min-height: 2.75rem;
   padding: 0;
@@ -264,13 +264,43 @@ h3 {
   font-style: italic;
 }
 
-.running-head button:hover {
+.running-head > div > button:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
+.running-head > div > [aria-expanded] {
+  /* Room for the focus outline, without moving the words. */
+  margin: 0 -0.4rem 0 auto;
+  padding: 0 0.4rem;
+}
+
+.running-head > div > [aria-expanded] ~ button {
+  margin-left: 0.5rem;
+}
+
+/* The control for help leaves room for only the first word of the way back. */
+@media (max-width: 47.99rem) {
+  .running-head [aria-expanded] ~ button .rest {
+    display: none;
+  }
+}
+
+/* The longest name still has to fit on one line of a phone. */
+@media (max-width: 29.99rem) {
+  .running-head > div:has([aria-expanded]) {
+    gap: 0.375rem;
+    padding-left: 1.25rem;
+  }
+
+  .running-head > div:has([aria-expanded]) > p {
+    margin-right: -0.4rem;
+    letter-spacing: 0;
+  }
+}
+
 @media (min-width: 30rem) {
-  .running-head p {
+  .running-head > div > p {
     font-size: 0.8125rem;
     letter-spacing: 0.16em;
   }
@@ -503,6 +533,75 @@ dd {
   margin-top: 0.9rem;
 }
 
+/* What happens in a memory, in the manner of the contents page */
+
+.help .column,
+.help .in-order {
+  margin-top: 0.75rem;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.help .column {
+  text-align: right;
+}
+
+.help ol {
+  margin: 0;
+  padding: 0;
+  font-variant-numeric: oldstyle-nums;
+  list-style: none;
+}
+
+.event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4rem 1fr auto;
+  align-items: baseline;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0;
+  text-align: left;
+}
+
+.event:focus-visible,
+.places button:focus-visible {
+  outline-offset: 0;
+}
+
+.event .places {
+  display: flex;
+  margin: -0.45rem 0;
+}
+
+.event .place,
+.places button {
+  min-width: 1.5rem;
+  text-align: right;
+}
+
+.places button {
+  min-height: 2.75rem;
+  /* Uneven, to keep the figure level with the first line. */
+  padding: 0.45rem 0 0.9rem;
+}
+
+button.event:hover .what,
+.places button:hover .place {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.unseen {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .controls {
   display: flex;
   flex: none;
@@ -604,9 +703,23 @@ html:has(.panel) {
     background: none;
   }
 
+  /* Beside the text, but held by the running head, since it belongs to the memory and not to one
+     line. It moves with the head, so it never covers the title page. */
+  .panel.help {
+    top: calc(100% + 1rem);
+    left: calc(50% + (var(--measure) + var(--gutter) + 1.25rem) / 2 + 0.75rem);
+  }
+
   .reading,
   .controls {
     padding: 0;
+  }
+
+  .help .reading {
+    /* Room for the focus outline, which scrolling would cut off. */
+    width: auto;
+    margin: 0 -0.25rem;
+    padding: 0 0.25rem;
   }
 
   .controls .follow {

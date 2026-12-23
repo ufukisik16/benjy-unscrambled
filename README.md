@@ -23,7 +23,7 @@ uv run benjy.py check        # check your tags and count them
 - `extract` writes `data/text/benjy.json`. It stops if the text differs from the version this project was built on.
 - `candidates` never changes an existing `data/shifts.yaml`, so your tags are safe. The repository already includes that file.
 - `show` takes an entry's `id` and prints five paragraphs either side. `>` marks the paragraph the entry points to, and `_underscores_` mark italics. It changes nothing.
-- `check` exits with an error if something needs fixing. A blank field is not an error.
+- `check` also checks `data/memories.yaml`, if you have one. It exits with an error if something needs fixing. A blank tag is not an error, but a blank field in that file is.
 
 To run the tests: `uv run pytest -q`.
 
@@ -42,9 +42,20 @@ Each memory is cut into stretches, and other times lie between them. To read one
 
 - Between two stretches, a short note says what cut in, for how many paragraphs, and which words return.
 - Previous and Next go only to the shifts into that memory.
-- "Return to the whole passage", or Escape when no reading is open, brings back the full text at the same place.
+- "Return to the whole passage", or Escape when nothing is open beside the text, brings back the full text at the same place.
 
-The `memory` field in `data/shifts.yaml` drives this. Shifts with the same `memory` are shown as one, so spell it the same way each time. A shift with no `memory` can't be followed, and the notes call it "another time". The text before the first shift belongs to the memory of any shift whose `to` is the same as the first shift's `from`.
+### Ask what happens
+
+Faulkner also tells some memories out of order. While you follow a memory, choose "What happens" at the top of the page for a summary and its events in the order they happened. Choose an event to go to its place in the text.
+
+- The "told" column gives each event's place in the telling. "First, 6" means that it is told twice, first and sixth. A memory told in order has no such column.
+- Close, "What happens" again, or Escape closes the help.
+
+The help comes from `data/memories.yaml`; see [Describe the memories](#describe-the-memories).
+
+### How memories are named
+
+The `memory` field in `data/shifts.yaml` decides which shifts are followed together. Shifts with the same `memory` are shown as one, so spell it the same way each time. A shift with no `memory` can't be followed, and the notes call it "another time". The text before the first shift belongs to the memory of any shift whose `to` is the same as the first shift's `from`.
 
 ### Start it
 
@@ -56,7 +67,7 @@ npm --prefix reader run dev    # then open the address it prints
 ```
 
 - `dev` first runs `uv run benjy.py export`, which joins the text and your tags in `data/text/reader.json`. It stops if `check` would find a problem.
-- After you edit a tag, run `uv run benjy.py export`, or restart `dev`, to see the change.
+- After you edit a tag or the help, run `uv run benjy.py export`, or restart `dev`, to see the change.
 - `npm --prefix reader test` runs the page's tests.
 
 **Don't publish a build without deciding to.** `npm --prefix reader run build` writes the page to `reader/dist/`, and that folder contains the novel's text. Git ignores it. Read [Copyright](#copyright) before you put it anywhere public.
@@ -101,6 +112,30 @@ Use `signalled_by: none`, or `italics` for an italic passage beyond the first te
 
 Tag before you consult scholars' timelines, so that the readings are your own. Compare them afterwards.
 
+## Describe the memories
+
+`data/memories.yaml` holds the help that the reader shows for a followed memory. It is optional, and so is the help for any one memory. This example is invented:
+
+```yaml
+- memory: The kettle
+  summary: "Ada makes tea on the morning of the storm."
+  events:
+    - what: "She fills the kettle."
+      paragraphs: [31]
+    - what: "It boils over."
+      paragraphs: [12, 40]
+```
+
+| Field | What to write |
+| --- | --- |
+| `memory` | The same name as in `data/shifts.yaml`. Each memory can have one entry. |
+| `summary` | What the memory is about, in a sentence or two. |
+| `events` | What happens, listed in the order it happened, not the order it is told. |
+| `what` | One event, in your own words. |
+| `paragraphs` | Where the text tells it, as numbers from `data/text/benjy.json`. Give more than one if it is told more than once. |
+
+The reader works out the order of the telling from `paragraphs`. `check` reports a paragraph that is not part of that memory.
+
 ## Copyright
 
 The text comes from [Project Gutenberg #75170](https://www.gutenberg.org/ebooks/75170). It is in the public domain in the United States. Other countries differ, so check the law where you are.
@@ -112,4 +147,4 @@ The reader's typefaces, Sorts Mill Goudy and Goudy Bookletter 1911, are under th
 ## Licence
 
 - **Code:** [MIT](LICENSE), © 2026 Ufuk Işık.
-- **Readings in `data/shifts.yaml`:** [Creative Commons Attribution 4.0](data/LICENSE), © 2026 Ufuk Işık. You may reuse and change them if you give credit. This covers the readings, not Faulkner's quoted words.
+- **Readings in `data/shifts.yaml` and `data/memories.yaml`:** [Creative Commons Attribution 4.0](data/LICENSE), © 2026 Ufuk Işık. You may reuse and change them if you give credit. This covers the readings, not Faulkner's quoted words.

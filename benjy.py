@@ -8,6 +8,7 @@ import json
 import re
 import sys
 import textwrap
+import unicodedata
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -18,6 +19,7 @@ ROOT = Path(__file__).resolve().parent
 PAGE = ROOT / "data/text/pg75170-images.html"
 TEXT = ROOT / "data/text/benjy.json"
 TAGS = ROOT / "data/shifts.yaml"
+MEMORIES = ROOT / "data/memories.yaml"
 READER = ROOT / "data/text/reader.json"
 
 SOURCE_URL = "https://www.gutenberg.org/cache/epub/75170/pg75170-images.html"
@@ -275,22 +277,31 @@ def yaml_error_line(error, text):
     return error.problem_mark.line + 1
 
 
-def load_tags():
-    if not TAGS.exists():
-        raise Stop("The tag file is missing. Run this first: uv run benjy.py candidates")
+def load_entries(path, first_field):
     try:
-        text = TAGS.read_text("utf-8")
+        text = path.read_text("utf-8")
     except UnicodeDecodeError:
-        raise Stop(f"{TAGS.name} is not saved as UTF-8 text") from None
+        raise Stop(f"{path.name} is not saved as UTF-8 text") from None
     try:
         entries = yaml.load(text, Loader=TagLoader)
     except yaml.YAMLError as error:
         reason = getattr(error, "problem", None) or error.reason
         line = yaml_error_line(error, text)
-        raise Stop(f"{TAGS.name} is not valid YAML, line {line}: {reason}") from None
+        raise Stop(f"{path.name} is not valid YAML, line {line}: {reason}") from None
     if not isinstance(entries, list) or not all(isinstance(e, dict) for e in entries):
-        raise Stop(f"{TAGS.name} should be a list of entries, each starting with '- id:'")
+        raise Stop(f"{path.name} should be a list of entries, each starting with '- {first_field}:'")
     return entries
+
+
+def load_tags():
+    if not TAGS.exists():
+        raise Stop("The tag file is missing. Run this first: uv run benjy.py candidates")
+    return load_entries(TAGS, "id")
+
+
+def load_memories():
+    """Return the help for each memory. The file is optional."""
+    return load_entries(MEMORIES, "memory") if MEMORIES.exists() else []
 
 
 def value_of(entry, field):
@@ -379,6 +390,95 @@ def find_problems(entries, paragraphs):
     return problems
 
 
+def opens_paragraph(text, start):
+    """Say whether only an opening quotation mark or the like comes before this position."""
+    return all(c.isspace() or unicodedata.category(c).startswith("P") for c in text[:start])
+
+
+def find_memory_paragraphs(entries, paragraphs):
+    """Return the numbers of the paragraphs that the reader shows for each memory it can follow.
+
+    The entries must have no problems. This agrees with findStretches in reader/src/memories.js.
+    """
+    texts = [paragraph_text(paragraph) for paragraph in paragraphs[: passage_end(entries, paragraphs)]]
+    shifts = locate_shifts(entries, paragraphs)
+    # The passage opens in the time that the first shift leaves, which a later one may name.
+    opening = value_of(shifts[0][1], "from") if shifts else None
+    returning = [value_of(e, "memory") for _, e in shifts if opening and value_of(e, "to") == opening]
+    starts = [(0, 0, next(filter(None, returning), None))]
+    for (index, start), entry in shifts:
+        offset = 0 if opens_paragraph(texts[index], start) else start
+        starts.append((index, offset, value_of(entry, "memory")))
+
+    covered = {}
+    for (first, offset, memory), (last, stop, _) in zip(starts, starts[1:] + [(len(texts), 0, None)]):
+        for index in range(first, min(last + 1, len(texts))):
+            start = offset if index == first else 0
+            end = stop if index == last else len(texts[index])
+            if memory and end > start:
+                covered.setdefault(memory, set()).add(str(paragraphs[index]["number"]))
+    return covered
+
+
+def is_text(entry, field):
+    return isinstance(entry.get(field, ""), str)
+
+
+def check_event(event, covered):
+    """List what is wrong with one event. `covered` is None if the memory's place is unknown."""
+    if not isinstance(event, dict):
+        return ["should have the fields what and paragraphs"]
+    problems = []
+    if value_of(event, "what") is None:
+        problems.append("what is blank")
+    elif not is_text(event, "what"):
+        problems.append("what should be a sentence")
+    numbers = event.get("paragraphs")
+    if not numbers:
+        problems.append("paragraphs is blank")
+    elif not isinstance(numbers, list) or not all(isinstance(n, str) for n in numbers):
+        problems.append("paragraphs should be a list of numbers, such as [12] or [12, 40]")
+    else:
+        for number in dict.fromkeys(numbers):
+            if numbers.count(number) > 1:
+                problems.append(f"paragraph {number} is listed more than once")
+            if covered is not None and number not in covered:
+                problems.append(f"paragraph {number} is not in this memory's own stretches")
+    return problems
+
+
+def find_memory_problems(memories, followable):
+    """List what is wrong with the help. `followable` is None if the tags have problems."""
+    problems = []
+    seen = set()
+    for position, entry in enumerate(memories, start=1):
+        name = value_of(entry, "memory")
+        covered = None
+        if name is None:
+            name = f"{MEMORIES.name} entry {position}"
+            problems.append(f"{name}: memory is blank")
+        elif name in seen:
+            problems.append(f"{name}: memory is used more than once in {MEMORIES.name}")
+        elif followable is not None and name not in followable:
+            known = ", ".join(followable)
+            problems.append(f"{name}: memory is not one the reader can follow. Those are: {known}")
+        seen.add(name)
+        if followable is not None:
+            covered = followable.get(name)
+
+        if value_of(entry, "summary") is None:
+            problems.append(f"{name}: summary is blank")
+        elif not is_text(entry, "summary"):
+            problems.append(f"{name}: summary should be a sentence")
+        events = entry.get("events")
+        if not events or not isinstance(events, list):
+            problems.append(f"{name}: events should be a list, each starting with '- what:'")
+            continue
+        for number, event in enumerate(events, start=1):
+            problems += [f"{name}: event {number}: {p}" for p in check_event(event, covered)]
+    return problems
+
+
 def score(entries, paragraphs):
     section = normalise(" ".join(paragraph_text(p) for p in paragraphs))
     scored = [entry for entry in entries if is_candidate(entry)]
@@ -401,7 +501,11 @@ def score(entries, paragraphs):
 def check():
     paragraphs = load_paragraphs()
     entries = load_tags()
+    memories = load_memories()
     problems = find_problems(entries, paragraphs)
+    # Without sound tags, the stretches of each memory cannot be found.
+    followable = None if problems else find_memory_paragraphs(entries, paragraphs)
+    problems += find_memory_problems(memories, followable)
     for problem in problems:
         print(problem)
     counts = score(entries, paragraphs)
@@ -495,6 +599,16 @@ def locate_shift(entry, paragraph):
     return starts[0]
 
 
+def locate_shifts(entries, paragraphs):
+    """Return ((index, start), entry) for each entry judged to be a shift, in text order."""
+    located = []
+    for entry in entries:
+        if (value_of(entry, "is_shift") or "").lower() in YES:
+            index = int(value_of(entry, "paragraph")) - 1
+            located.append(((index, locate_shift(entry, paragraphs[index])), entry))
+    return sorted(located, key=lambda pair: pair[0])
+
+
 def locate_quotation(entry, field, at, paragraphs):
     """Return (index, start, end) of the nearest occurrence on the field's side of the shift.
 
@@ -555,24 +669,43 @@ def export_shift(entry, at, paragraphs, end):
     return shift
 
 
+def export_memory(entry):
+    return {
+        "name": value_of(entry, "memory"),
+        "summary": value_of(entry, "summary"),
+        "events": [
+            {
+                "what": value_of(event, "what"),
+                "paragraphs": [int(number) for number in event["paragraphs"]],
+            }
+            for event in entry["events"]
+        ],
+    }
+
+
+def stop_for_problems(path, problems):
+    if problems:
+        raise Stop(
+            f"{path.name} has problems to fix: {len(problems)}. "
+            "To list them: uv run benjy.py check"
+        )
+
+
 def export():
     paragraphs = load_paragraphs()
     entries = load_tags()
-    problems = find_problems(entries, paragraphs)
-    if problems:
-        raise Stop(
-            f"{TAGS.name} has problems to fix: {len(problems)}. "
-            "To list them: uv run benjy.py check"
-        )
+    stop_for_problems(TAGS, find_problems(entries, paragraphs))
+    memories = load_memories()
+    followable = find_memory_paragraphs(entries, paragraphs)
+    stop_for_problems(MEMORIES, find_memory_problems(memories, followable))
     end = passage_end(entries, paragraphs)
-    located = []
-    for entry in entries:
-        if (value_of(entry, "is_shift") or "").lower() in YES:
-            index = int(value_of(entry, "paragraph")) - 1
-            located.append(((index, locate_shift(entry, paragraphs[index])), entry))
-    located.sort(key=lambda pair: pair[0])
-    shifts = [export_shift(entry, at, paragraphs, end) for at, entry in located]
-    content = json.dumps({"paragraphs": paragraphs[:end], "shifts": shifts}, ensure_ascii=False)
+    shifts = [export_shift(entry, at, paragraphs, end) for at, entry in locate_shifts(entries, paragraphs)]
+    data = {
+        "paragraphs": paragraphs[:end],
+        "shifts": shifts,
+        "memories": [export_memory(entry) for entry in memories],
+    }
+    content = json.dumps(data, ensure_ascii=False)
     READER.write_text(content + "\n", "utf-8")
     print(f"Wrote {end} paragraphs and {len(shifts)} shifts to {READER}")
 
@@ -582,7 +715,7 @@ def main(arguments=None):
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("extract", help="download the novel and extract Benjy's section")
     commands.add_parser("candidates", help="write the first ten possible shifts to tag")
-    commands.add_parser("check", help="check the tag file and count what is judged")
+    commands.add_parser("check", help="check the tags and the help, and count what is judged")
     show_parser = commands.add_parser("show", help="print a passage with the text around it")
     show_parser.add_argument("id", help="the entry's id in the tag file, such as p10")
     commands.add_parser("export", help="join the text and the tags for the reader")

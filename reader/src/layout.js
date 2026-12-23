@@ -48,3 +48,8 @@ export function bringIntoView(marker, panel, covered = 0) {
   if (hidden > 0) window.scrollBy(0, hidden)
   else if (top < covered) window.scrollBy(0, top - covered - GAP)
 }
+
+/** Scroll until the words begin just below the running head, and so above any sheet. */
+export function bringToTop(words, covered = 0) {
+  window.scrollBy(0, words.getBoundingClientRect().top - covered - GAP)
+}
