@@ -1,5 +1,4 @@
-/* Sun-faded paper and iron-gall ink. Oxblood is only for what the text leaves unsignalled and
-   for the unchecked label. */
+/* Sun-faded paper and iron-gall ink. Oxblood is only for what the text leaves unsignalled. */
 :root {
   color-scheme: light dark;
   --paper: #d9d3c5;
@@ -170,11 +169,6 @@ header .source {
 
 .paling.broken {
   fill: var(--accent);
-}
-
-.draft {
-  color: var(--accent);
-  font-style: italic;
 }
 
 /* The contents page */
@@ -505,12 +499,8 @@ dd {
   margin-top: 0.4rem;
 }
 
-.reading .draft {
-  margin-top: 0.9rem;
-}
-
 .note {
-  margin-top: 0.2rem;
+  margin-top: 0.9rem;
 }
 
 .controls {

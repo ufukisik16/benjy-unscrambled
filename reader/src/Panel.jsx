@@ -1,11 +1,5 @@
 import { count } from './memories.js'
 
-const DRAFT = 'Draft, unchecked'
-
-export function isDraft(shift) {
-  return shift.note?.startsWith(DRAFT) ?? false
-}
-
 function capitalise(text) {
   return text[0].toUpperCase() + text.slice(1)
 }
@@ -51,8 +45,6 @@ export default function Panel({
   onStep,
   onClose,
 }) {
-  const draft = isDraft(shift)
-  const note = draft ? shift.note.slice(DRAFT.length).replace(/^[\s.,:;]+/, '') : shift.note
   const kind = [
     shift.trigger_type && capitalise(shift.trigger_type),
     shift.confidence && `${capitalise(shift.confidence)} confidence`,
@@ -90,8 +82,7 @@ export default function Panel({
         )}
         {kind.length > 0 && <p className="quiet">{kind.join(' · ')}</p>}
         <Returning shift={shift} />
-        {draft && <p className="draft">Unchecked draft</p>}
-        {note && <p className="note">{note}</p>}
+        {shift.note && <p className="note">{shift.note}</p>}
       </div>
       <div className="controls">
         {onFollow && (

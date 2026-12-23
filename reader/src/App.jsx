@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Paling, { isBroken } from './Paling.jsx'
 import Contents from './Contents.jsx'
-import Panel, { isDraft } from './Panel.jsx'
+import Panel from './Panel.jsx'
 import Seam, { Ending } from './Seam.jsx'
 import Woodcut from './Woodcut.jsx'
 import { alignMarkers, bringIntoView, placePanel } from './layout.js'
@@ -111,7 +111,6 @@ export default function App({ data }) {
     // The seams quote the words that return, so they stay marked while the memory is followed.
     ...(followed?.stretches.slice(1).flatMap(({ shift }) => findEchoes(shift)) ?? []),
   ]
-  const drafts = shifts.filter(isDraft).length
 
   /** The height at the top of the screen that the running head covers. */
   const covered = () => head.current?.offsetHeight ?? 0
@@ -324,12 +323,6 @@ export default function App({ data }) {
           </ul>
           {memories.length > 0 && (
             <Contents memories={memories} following={following?.name} onFollow={followFromStart} />
-          )}
-          {drafts > 0 && (
-            <p className="draft">
-              {drafts} of {shifts.length} readings{' '}
-              {drafts === 1 ? 'is an unchecked draft' : 'are unchecked drafts'}.
-            </p>
           )}
         </div>
       </header>

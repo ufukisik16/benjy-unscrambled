@@ -40,7 +40,7 @@ const data = {
       answer: 'ring the bell',
       trigger_type: 'sound',
       confidence: 'medium',
-      note: 'Draft, unchecked. The hiss joins both kitchens.',
+      note: 'The hiss joins both kitchens.',
       at: { paragraph: 2, start: 0 },
       trigger_at: { paragraph: 1, start: 23, end: 40 },
       answer_at: { paragraph: 2, start: 0, end: 13 },
@@ -139,10 +139,6 @@ test('REQ-14: the title page shows the woodcut', () => {
   expect(screen.getByRole('img', { name: /^Woodcut/ })).toBeTruthy()
 })
 
-test('the header says how many readings are unchecked drafts', () => {
-  expect(screen.getByText('1 of 3 readings is an unchecked draft.')).toBeTruthy()
-})
-
 test('INV-1: no selection changes the text', async () => {
   for (const number of [1, 2, 3]) {
     await user.click(marker(number))
@@ -209,17 +205,9 @@ test.each(['Escape', 'the close button', 'the same marker'])('REQ-08: %s closes'
   expect(document.activeElement).toBe(marker(1))
 })
 
-test('REQ-08: an unchecked draft is labelled once', async () => {
-  await user.click(marker(1))
-  expect(within(panel()).getByText('Unchecked draft')).toBeTruthy()
-  expect(within(panel()).getByText('The hiss joins both kitchens.')).toBeTruthy()
-  expect(panel().textContent).not.toContain('Draft, unchecked')
-})
-
-test('REQ-08: a checked reading is not labelled as a draft', async () => {
+test('REQ-08: the panel shows the note', async () => {
   await user.click(marker(3))
   expect(within(panel()).getByText('Read by hand.')).toBeTruthy()
-  expect(within(panel()).queryByText(/draft/)).toBeNull()
 })
 
 test('selecting another shift changes the panel directly', async () => {

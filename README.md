@@ -1,9 +1,13 @@
 # Benjy Unscrambled
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/title-page-night.jpg">
+  <img src="docs/title-page.jpg" alt="The reader's title page: a woodcut of a broken fence, beside a list of memories to follow">
+</picture>
+
 The first section of William Faulkner's *The Sound and the Fury* moves between times without warning. This project records where Benjy's mind moves, and what in the text sets it off.
 
 The software does not interpret anything. It extracts the section, lists the first ten places to look, and checks that what you write is consistent with the text.
-
 
 ## Run it
 
