@@ -6,11 +6,12 @@ function Place({ number }) {
 }
 
 /** What happens in a memory: a summary, and its events in the order they happened. */
-export default function Help({ memory, onGo, onClose }) {
+export default function Help({ ref, memory, onGo, onClose }) {
   const { events, inOrder } = placeEvents(memory.events)
 
   return (
     <aside
+      ref={ref}
       id="help"
       className="panel help"
       aria-label={`What happens in ${nameInSentence(memory.name)}`}

@@ -714,6 +714,7 @@ html:has(.panel) {
      line. It moves with the head, so it never covers the title page. */
   .panel.help {
     top: calc(100% + 1rem);
+    max-height: var(--room);
     left: calc(50% + (var(--measure) + var(--gutter) + 1.25rem) / 2 + 0.75rem);
   }
 

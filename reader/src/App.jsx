@@ -5,7 +5,7 @@ import Help from './Help.jsx'
 import Panel from './Panel.jsx'
 import Seam, { Ending } from './Seam.jsx'
 import Woodcut from './Woodcut.jsx'
-import { alignMarkers, bringIntoView, bringToTop, placePanel } from './layout.js'
+import { alignMarkers, bringIntoView, bringToTop, fitHelp, placePanel } from './layout.js'
 import { findStretches, followMemory, listMemories } from './memories.js'
 
 /** The quotations of a shift that can be marked in the text, and what each is marked as. */
@@ -94,6 +94,7 @@ export default function App({ data }) {
   const head = useRef(null)
   const headName = useRef(null)
   const helpControl = useRef(null)
+  const helpPanel = useRef(null)
   const text = useRef(null)
   const panel = useRef(null)
   // The step button to focus again once the panel has moved to the next shift.
@@ -215,6 +216,18 @@ export default function App({ data }) {
       observer.disconnect()
     }
   }, [data, selected, following])
+
+  useLayoutEffect(() => {
+    if (!helping) return
+    const fit = () => fitHelp(helpPanel.current)
+    fit()
+    window.addEventListener('scroll', fit, { passive: true })
+    window.addEventListener('resize', fit)
+    return () => {
+      window.removeEventListener('scroll', fit)
+      window.removeEventListener('resize', fit)
+    }
+  }, [helping, following])
 
   useLayoutEffect(() => {
     if (selected === null) return
@@ -369,7 +382,7 @@ export default function App({ data }) {
               </button>
             )}
             {/* Here so that Tab goes from the control into it. */}
-            {help && helping && <Help memory={help} onGo={goTo} onClose={toggleHelp} />}
+            {help && helping && <Help ref={helpPanel} memory={help} onGo={goTo} onClose={toggleHelp} />}
             <button
               type="button"
               aria-label="Return to the whole passage"

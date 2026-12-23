@@ -53,3 +53,13 @@ export function bringIntoView(marker, panel, covered = 0) {
 export function bringToTop(words, covered = 0) {
   window.scrollBy(0, words.getBoundingClientRect().top - covered - GAP)
 }
+
+/**
+ * Keep the end of the help on the screen. It hangs from the running head, which is lower down
+ * while the title page still shows above it.
+ */
+export function fitHelp(help) {
+  const room = window.innerHeight - help.getBoundingClientRect().top - GAP
+  // Only the wide layout reads this. With hardly any room, a few lines are better than none.
+  help.style.setProperty('--room', `${Math.max(room, 200)}px`)
+}
