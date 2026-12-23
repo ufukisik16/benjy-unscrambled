@@ -722,11 +722,12 @@ html:has(.panel) {
     padding: 0;
   }
 
-  .help .reading {
-    /* Room for the focus outline, which scrolling would cut off. */
+  .panel .reading {
+    /* Room on the left for the focus outline, which scrolling would cut off, and on the right for
+       the scrollbar, which Safari draws over the words. */
     width: auto;
-    margin: 0 -0.25rem;
-    padding: 0 0.25rem;
+    margin: 0 -0.75rem 0 -0.25rem;
+    padding: 0 0.75rem 0 0.25rem;
   }
 
   .controls .follow {
