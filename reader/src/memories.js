@@ -59,13 +59,13 @@ export function listMemories(stretches) {
   return [...totals].map(([name, total]) => ({ name, total }))
 }
 
-/** What lies between two stretches, with neighbouring stretches of one memory taken together. */
+/** What lies between two stretches, with all the stretches of one memory taken together. */
 function interruptionsIn(stretches) {
   const groups = []
   for (const { memory, parts } of stretches) {
-    const last = groups.at(-1)
     // Two unnamed times may not be the same one, so they stay apart.
-    if (memory && last?.memory === memory) last.parts.push(...parts)
+    const group = memory && groups.find((other) => other.memory === memory)
+    if (group) group.parts.push(...parts)
     else groups.push({ memory, parts: [...parts] })
   }
   return groups.map(({ memory, parts }) => ({

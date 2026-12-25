@@ -29,6 +29,38 @@
       paragraphs: [398]
     - what: "Luster is still looking. He says he had it right here."
       paragraphs: [442]
+    - what: "Luster leaves Benjy waiting while he goes back for the ball."
+      paragraphs: [601]
+    - what: "They come upon Miss Quentin and a man with a red tie in the swing. She runs to the house to tell Dilsey."
+      paragraphs: [606, 633]
+    - what: "Luster asks the man for a quarter, and tries to sell him the ball."
+      paragraphs: [654]
+    - what: "A golfer takes the ball and keeps it."
+      paragraphs: [715]
+    - what: "Luster knocks over Benjy's flowers and whispers Caddy's name to make him cry."
+      paragraphs: [723]
+    - what: "In the kitchen, Dilsey brings out a birthday cake and lights the candles."
+      paragraphs: [747]
+    - what: "Luster blows out the candles, and Benjy cries."
+      paragraphs: [757]
+    - what: "Luster makes the fire go away with a long wire, and Benjy burns his hand on the stove."
+      paragraphs: [760, 780]
+    - what: "Dilsey gives him the slipper, and Luster takes him to the library."
+      paragraphs: [802]
+    - what: "Jason comes home, and will not lend Luster a quarter."
+      paragraphs: [873]
+    - what: "Jason warns Miss Quentin about the man from the show."
+      paragraphs: [906]
+    - what: "At supper Jason and Miss Quentin quarrel."
+      paragraphs: [952]
+    - what: "She lifts her glass to throw it at him, but Dilsey catches her arm, and she runs upstairs."
+      paragraphs: [967]
+    - what: "Luster shows Benjy something Miss Quentin gave him. It seems to be a quarter, because now he can go to the show."
+      paragraphs: [982]
+    - what: "Benjy undresses, looks at himself and cries."
+      paragraphs: [999]
+    - what: "From the window, they watch someone climb out of Miss Quentin's window and down the tree."
+      paragraphs: [999]
 
 - memory: The letter
   summary: "Two days before Christmas, Caddy and Benjy take a letter from Uncle Maury to Mrs Patterson, and nobody must see them. Caddy thinks it is a Christmas surprise."
@@ -69,7 +101,7 @@
       paragraphs: [120]
 
 - memory: Mrs Patterson's garden
-  summary: "Benjy brings Mrs Patterson another letter, this time without Caddy, and Mr Patterson gets it first."
+  summary: "Benjy brings Mrs Patterson another letter, this time without Caddy, and Mr Patterson gets it first. Later Uncle Maury has a sick eye and mouth, probably because of it, and Father jokes about it."
   events:
     - what: "Mr Patterson sees Benjy at the fence. Mrs Patterson runs across the garden for the letter."
       paragraphs: [128]
@@ -77,9 +109,13 @@
       paragraphs: [128]
     - what: "Benjy sees Mrs Patterson's eyes again and runs down the hill."
       paragraphs: [128]
+    - what: "Uncle Maury stays upstairs with a sick eye and mouth, and says he will shoot Mr Patterson."
+      paragraphs: [553]
+    - what: "Father makes a joke of it at supper, and Mother cries."
+      paragraphs: [557]
 
 - memory: Damuddy's death
-  summary: "On the day Damuddy dies in 1898, the children play in the branch and come home to a house full of lights. Caddy is sure it is a party, and climbs the tree to see it."
+  summary: "On the day Damuddy dies in 1898, the children play in the branch and come home to a house full of lights. Caddy is sure it is a party, and climbs the tree to see it. Then they are all put to bed."
   events:
     - what: "Caddy squats in the water and wets her dress. Versh says she will be whipped."
       paragraphs: [188]
@@ -113,6 +149,22 @@
       paragraphs: [457]
     - what: "Versh pushes Caddy up the tree, and they watch the muddy bottom of her drawers."
       paragraphs: [500]
+    - what: "Dilsey finds them and lifts Caddy out of the tree."
+      paragraphs: [583]
+    - what: "Caddy wants to carry Benjy up to bed, but Dilsey says she is not big enough."
+      paragraphs: [811]
+    - what: "At the top of the stairs, Father tells them to be quiet."
+      paragraphs: [813, 824]
+    - what: "They are put to bed in another room. Jason cries for Damuddy."
+      paragraphs: [983]
+    - what: "Quentin comes in with his face turned away, and turns it to the wall in bed."
+      paragraphs: [997, 1000]
+    - what: "Dilsey scrubs Caddy with the muddy drawers."
+      paragraphs: [1006]
+    - what: "Father comes to look at them. Caddy says she will take care of Maury, as Benjy is still called."
+      paragraphs: [1012]
+    - what: "Caddy holds him, and he falls asleep."
+      paragraphs: [1016]
 
 - memory: Caddy's wedding
   summary: "At Caddy's wedding in 1910, T. P. and Benjy drink what they find in the cellar and watch through the parlor window. Benjy cannot stop crying, and Quentin comes for them."
@@ -167,3 +219,93 @@
       paragraphs: [408]
     - what: "Frony wants them taken down to the barn. Luster is afraid of what he saw there."
       paragraphs: [412]
+
+- memory: The perfume
+  summary: "When Caddy is fourteen, she comes to Benjy in a grown-up dress and hat, wearing perfume. He goes away from her until she smells like trees again."
+  events:
+    - what: "Caddy puts her arms round him, and he goes away. Jason says she thinks she is grown up."
+      paragraphs: [512]
+    - what: "Mother tells Caddy to give him the box, which is full of stars, and he hushes."
+      paragraphs: [526]
+    - what: "He listens to the water outside the bathroom. Caddy comes out smelling like trees."
+      paragraphs: [536]
+    - what: "She holds out the bottle for him to smell, sees what was wrong, and says she won't."
+      paragraphs: [544]
+    - what: "They give the perfume to Dilsey."
+      paragraphs: [548]
+
+- memory: Sleeping alone
+  summary: "At thirteen, Benjy is told that he is too big to sleep with Caddy."
+  events:
+    - what: "Dilsey says he must sleep by himself in Uncle Maury's room."
+      paragraphs: [552]
+    - what: "The light goes out, and he will not hush."
+      paragraphs: [571]
+    - what: "Caddy comes and lies down beside him in her bathrobe, and he hushes."
+      paragraphs: [573]
+
+- memory: The swing
+  summary: "Benjy slips out of the house one moonlit night and finds Caddy in the swing with Charlie."
+  events:
+    - what: "T. P. calls him from the house, but he goes on under the trees."
+      paragraphs: [602]
+    - what: "He cries when he sees the swing, and Caddy comes to him."
+      paragraphs: [607]
+    - what: "Charlie will not go away, and puts his hands on Caddy in front of him."
+      paragraphs: [619]
+    - what: "Caddy says she will come back, and runs to the house with Benjy."
+      paragraphs: [629]
+    - what: "They cry together on the porch, and she promises never again."
+      paragraphs: [632]
+    - what: "She washes her mouth with the kitchen soap, and smells like trees."
+      paragraphs: [632]
+
+- memory: The gate
+  summary: "After Caddy has married and gone, Benjy waits for her at the gate. One evening it is open, and he catches a schoolgirl."
+  events:
+    - what: "T. P. says Benjy thinks that Caddy will come back if he is at the gate."
+      paragraphs: [682]
+    - what: "He follows the schoolgirls along the fence, trying to say, and they run."
+      paragraphs: [684]
+    - what: "One evening the gate is open. He catches a girl, and she screams."
+      paragraphs: [691]
+    - what: "Father asks how he got out. Jason says that they will send him to Jackson now."
+      paragraphs: [687]
+    - what: "Something is on his face, and he falls into the bright shapes. This seems to be his operation."
+      paragraphs: [702]
+
+- memory: The new name
+  summary: "On a rainy day in November 1900, Mother changes Benjy's name from Maury to Benjamin."
+  events:
+    - what: "Caddy carries him to Mother, who wants to tell him his name."
+      paragraphs: [806, 829]
+    - what: "Mother has the cushion he is looking at taken away. He cries, and so does she."
+      paragraphs: [851]
+    - what: "In the kitchen, Dilsey scolds Caddy because Mother has been started crying."
+      paragraphs: [744]
+    - what: "Caddy says that she hates everything, and cries in his lap."
+      paragraphs: [758]
+    - what: "Dilsey says that changing names brings no luck."
+      paragraphs: [775]
+    - what: "Caddy fights Jason for cutting up Benjy's dolls."
+      paragraphs: [860, 888]
+    - what: "Quentin comes in from the rain. He has been in a fight at school."
+      paragraphs: [886]
+    - what: "Versh dries his legs by the fire, and tells Benjy about the bluegums."
+      paragraphs: [937, 944]
+    - what: "Caddy feeds him his supper in the kitchen."
+      paragraphs: [954]
+    - what: "Mother is ill in bed, and they say goodnight to her."
+      paragraphs: [815]
+    - what: "Father, Caddy, Jason and Benjy sit in Mother's chair by the fire, and Caddy smells like trees."
+      paragraphs: [980]
+
+- memory: Caddy at the door
+  summary: "One evening Caddy walks quickly past the door. Benjy looks at her eyes and cries. The text does not say why, but it seems to be the night she first sleeps with a man."
+  events:
+    - what: "Mother calls her back, and she stands in the door."
+      paragraphs: [930]
+    - what: "Benjy pulls at her dress, and she shrinks against the wall."
+      paragraphs: [936]
+    - what: "He follows her upstairs, crying, and pushes her towards the bathroom."
+      paragraphs: [938]

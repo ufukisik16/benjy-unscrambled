@@ -719,3 +719,1115 @@
   last_heard:
   heard_again:
   note: 'Frony asks what Caddy can see from the tree, and Benjy answers with what he sees through the window: Caddy as a bride.'
+
+- id: p512
+  paragraph: 512
+  before: "...smell trees anymore and I began to cry."
+  starts_with: "Benjy, Caddy said,"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'Caddy''s wedding, April 1910, at the parlor window'
+  to: 'About 1905, when Caddy is fourteen'
+  memory: 'The perfume'
+  trigger: 'Caddy put her arms around me'
+  answer: 'She put her arms around me again'
+  trigger_type: touch
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'At the wedding Caddy holds him and the smell of trees is gone. Here she holds him and he goes away. What is wrong this time, the perfume, is not shown until p544.'
+
+- id: p551
+  paragraph: 551
+  before: "...trees. “We dont like perfume ourselves.” Caddy said."
+  starts_with: "She smelled like"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'About 1905, when Caddy is fourteen'
+  to: '1908, when Benjy is thirteen, being put to bed'
+  memory: 'Sleeping alone'
+  trigger: 'Caddy smelled like trees'
+  answer: 'She smelled like trees'
+  trigger_type: smell
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'The same sentence twice, once for each time. Caddy gives up the perfume in one, and Benjy has to give up sleeping beside her in the other.'
+
+- id: p553
+  paragraph: 553
+  before: "...by yourself in Uncle Maury’s room.” Dilsey said."
+  starts_with: "Uncle Maury was"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: '1908, when Benjy is thirteen, being put to bed'
+  to: 'A supper when Uncle Maury is hurt, probably after the letter in Mrs Patterson''s garden, year uncertain'
+  memory: 'Mrs Patterson''s garden'
+  trigger: 'sleep by yourself in Uncle Maury''s room'
+  answer: 'Uncle Maury was sick'
+  trigger_type: name
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'No italics. Uncle Maury is upstairs in his room at this supper, and Quentin still talks like a child, so it is probably years before 1908. It is after the new name of November 1900, because Mother calls him Benjamin. It looks like what followed when Mr Patterson got the letter at p128.'
+
+- id: p571
+  paragraph: 571
+  before: "...take Benjamin up to bed.” Mother said."
+  starts_with: "You a big"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'A supper when Uncle Maury is hurt, probably after the letter in Mrs Patterson''s garden, year uncertain'
+  to: '1908, when Benjy is thirteen, being put to bed'
+  memory: 'Sleeping alone'
+  trigger: 'take Benjamin up to bed'
+  answer: 'so you can go to sleep'
+  trigger_type: sound
+  confidence: medium
+  last_heard: 'You a big boy now'
+  heard_again: 'You a big boy'
+  note: 'Mother sends for Dilsey at one supper, and Dilsey is putting him to bed on another night. It reads so smoothly that both could be the same evening.'
+
+- id: p579
+  paragraph: 579
+  before: "...“Goodnight, honey.” Dilsey said. The room went black."
+  starts_with: "Caddy smelled like"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: no
+  from:
+  to:
+  trigger:        # words quoted from the text
+  trigger_type:   # touch, sound, smell, sight, name, place, unclear
+  confidence: high
+  note: 'Still Caddy in the bed beside him. The leap comes with the next words.'
+
+- id: p580
+  paragraph: 580
+  before: "...The room went black. Caddy smelled like trees."
+  starts_with: "We looked up"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: '1908, when Benjy is thirteen, being put to bed'
+  to: 'The night of Damuddy''s death, 1898, under the tree'
+  memory: 'Damuddy''s death'
+  trigger: 'Caddy smelled like trees'
+  answer: 'We looked up into the tree where she was'
+  trigger_type: smell
+  confidence: high
+  last_heard: 'What you seeing'
+  heard_again: 'What she seeing'
+  note: 'The smell of trees leads to Caddy in a tree. The memory goes on from Frony''s question at p504.'
+
+- id: p601
+  paragraph: 601
+  before: "...that.” Dilsey said. We went around the kitchen."
+  starts_with: "Where you want"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The night of Damuddy''s death, 1898, under the tree'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: low
+  last_heard:
+  heard_again:
+  note: 'No clear link in the words. Dilsey is taking the children round the kitchen, and Luster asks Benjy where he wants to go.'
+
+- id: p602
+  paragraph: 602
+  before: "...get that ball. I done thought of something."
+  starts_with: "The kitchen was"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'A moonlit night when Caddy is with Charlie, year uncertain'
+  memory: 'The swing'
+  trigger: 'We went around the kitchen'
+  answer: 'I went around the kitchen'
+  trigger_type: place
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'The two nights meet at the kitchen, with one paragraph of 1928 between them. In 1898 Dilsey is carrying him. Here he has slipped out by himself.'
+
+- id: p606
+  paragraph: 606
+  before: "...you hiding. You slipping off. I knows it.”"
+  starts_with: "Luster came back."
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'A moonlit night when Caddy is with Charlie, year uncertain'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'You slipping off'
+  answer: 'Come back here, Benjy'
+  trigger_type: sound
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'T. P. calls him back in one time, and Luster in the other.'
+
+- id: p607
+  paragraph: 607
+  before: "...come on this way. Come back here, Benjy."
+  starts_with: "It was dark"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'A moonlit night when Caddy is with Charlie, year uncertain'
+  memory: 'The swing'
+  trigger: 'Miss Quentin and her beau in the swing yonder'
+  answer: 'Then I could see the swing'
+  trigger_type: place
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'One swing, two couples. Luster tells him to keep away from Miss Quentin, and in the memory he sees the swing and cries.'
+
+- id: p608
+  paragraph: 608
+  before: "...see the swing and I began to cry."
+  starts_with: "Come away from"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'A moonlit night when Caddy is with Charlie, year uncertain'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'Then I could see the swing'
+  answer: 'Come away from there, Benjy'
+  trigger_type: place
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Benjy goes towards the same swing in both times. He cries in the memory, and Luster answers in 1928.'
+
+- id: p609
+  paragraph: 609
+  before: "...You know Miss Quentin going to get mad."
+  starts_with: "It was two"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'A moonlit night when Caddy is with Charlie, year uncertain'
+  memory: 'The swing'
+  trigger: 'Miss Quentin and her beau in the swing yonder'
+  answer: 'It was two now, and then one in the swing'
+  trigger_type: sight
+  confidence: high
+  last_heard: 'I could see the swing'
+  heard_again: 'one in the swing'
+  note: 'Two people on the swing become one as Caddy gets up. Nothing in the first words says which couple it is.'
+
+- id: p633
+  paragraph: 633
+  before: "...at the sink, hard. Caddy smelled like trees."
+  starts_with: "I kept a"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'A moonlit night when Caddy is with Charlie, year uncertain'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'Come away from there, Benjy'
+  heard_again: 'stay away from there'
+  note: 'No link in the words just before. The swing brings the present back: Caddy has just promised never again, and Miss Quentin is sitting in the same place.'
+
+- id: p678
+  paragraph: 678
+  before: "...booksatchels. “You, Benjy.” Luster said. “Come back here.”"
+  starts_with: "You cant do"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'After Caddy''s wedding, about 1910, looking for her at the gate'
+  memory: 'The gate'
+  trigger: 'I went along the fence, to the gate'
+  answer: 'You cant do no good looking through the gate'
+  trigger_type: place
+  confidence: high
+  last_heard: 'where the girls passed with their booksatchels'
+  heard_again: 'where the girls passed with their booksatchels'
+  note: 'April 7, 1928 is a Saturday, so the girls with their booksatchels may already belong to the memory. The same words come back at p684. In between, at p679, he is indoors with T. P. and Mother.'
+
+- id: p687
+  paragraph: 687
+  before: "...walking on the other side of the street.”"
+  starts_with: "How did he"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'After Caddy''s wedding, about 1910, looking for her at the gate'
+  to: 'After Benjy has got out, about 1910, Father and Jason talking'
+  memory: 'The gate'
+  trigger: 'What you doing, slipping out'
+  answer: 'How did he get out'
+  trigger_type: sound
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'T. P. scolds him for slipping out of the house. Father asks how he got through the gate, before the text has shown it.'
+
+- id: p691
+  paragraph: 691
+  before: "...have told you, all the time, Jason said."
+  starts_with: "It was open"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'After Benjy has got out, about 1910, Father and Jason talking'
+  to: 'The evening Benjy opens the gate, about 1910'
+  memory: 'The gate'
+  trigger: 'Did you leave the gate unlatched'
+  answer: 'It was open when I touched it'
+  trigger_type: place
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Benjy seems to answer Father''s question. With no italics, the memory runs back to what Father and Jason were talking about.'
+
+- id: p702
+  paragraph: 702
+  before: "...to stop and I tried to get out."
+  starts_with: "I tried to get it off"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The evening Benjy opens the gate, about 1910'
+  to: 'The operation, about 1910, going under'
+  memory: 'The gate'
+  trigger: 'the bright shapes began to stop'
+  answer: 'the bright shapes were going again'
+  trigger_type: sight
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'The leap comes in the middle of a paragraph with nothing to mark it. What is on his face seems to be the mask for the operation, though the text never says so. Some of this could also be a blow in the struggle. At p999 Luster tells him, "They''re gone."'
+
+- id: p703
+  paragraph: 703
+  before: "...off the hill into the bright, whirling shapes."
+  starts_with: "Here, loony, Luster"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The operation, about 1910, going under'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'breathe out again to cry'
+  answer: 'Hush your slobbering and moaning'
+  trigger_type: sound
+  confidence: medium
+  last_heard: 'Here they come'
+  heard_again: 'Here come some'
+  note: 'He cannot cry as he goes under, and in 1928 Luster is telling him to stop.'
+
+- id: p744
+  paragraph: 744
+  before: "...of it and I sat down. I hushed."
+  starts_with: "What you want"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, in the kitchen'
+  memory: 'The new name'
+  trigger: 'Dilsey opened the firedoor'
+  answer: 'He was just looking at the fire'
+  trigger_type: sight
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'The same kitchen and Benjy in front of the fire. Dilsey is afraid of starting Mother crying in both times.'
+
+- id: p747
+  paragraph: 747
+  before: "...you touch nothing till I get back."
+  starts_with: "Aint you shamed"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, in the kitchen'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'What you want to get her started for'
+  answer: 'Aint you shamed of yourself'
+  trigger_type: sound
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'Dilsey scolds Caddy, then Luster. At p755 she says "getting her started" again, twenty-seven years later.'
+
+- id: p758
+  paragraph: 758
+  before: "...at the fire whiles I cuts this cake.”"
+  starts_with: "I could hear"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, in the kitchen'
+  memory: 'The new name'
+  trigger: 'Look at the fire whiles I cuts this cake'
+  answer: 'Then I looked at the fire again'
+  trigger_type: sight
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Luster tells him to look at the fire, and he looks at another one. Rain on the roof is the sign of this day from here on.'
+
+- id: p759
+  paragraph: 759
+  before: "...hear the clock and the roof and Caddy."
+  starts_with: "I ate some"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, in the kitchen'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'Then I looked at the fire again'
+  answer: 'I looked at the fire'
+  trigger_type: sight
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'The fire is in both times, so it leads him back as easily as it led him away.'
+
+- id: p769
+  paragraph: 769
+  before: "...one more time.” Dilsey said. “Just reach it.”"
+  starts_with: "That’s right, Dilsey"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, in the kitchen'
+  memory: 'The new name'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'she was crying, holding me'
+  heard_again: 'it''ll be my time to cry next'
+  note: 'No clear link in the words just before. Dilsey seems to be answering Caddy''s tears at p758, in the same kitchen.'
+
+- id: p780
+  paragraph: 780
+  before: "...I got to do is say Ise here."
+  starts_with: "The long wire"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, in the kitchen'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'A long piece of wire came across my shoulder'
+  heard_again: 'The long wire came across my shoulder'
+  note: 'No link in the words just before. Luster''s trick with the wire is played again, and the fire goes away.'
+
+- id: p806
+  paragraph: 806
+  before: "...fire, and you wont even look at it.”"
+  starts_with: "Your name is"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, by the library fire'
+  memory: 'The new name'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'No clear link in the words, but this seems to be the same library. He has just seen the fire on the cushion in Mother''s chair, and that cushion matters at p840.'
+
+- id: p811
+  paragraph: 811
+  before: "...think of. I can carry him, Caddy said."
+  starts_with: "“Let me carry him"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, by the library fire'
+  to: 'The night of Damuddy''s death, 1898, going up to bed'
+  memory: 'Damuddy''s death'
+  trigger: 'I can carry him'
+  answer: 'Let me carry him up, Dilsey'
+  trigger_type: sound
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'The leap comes inside one paragraph, where the italics stop. Caddy wants to carry him in 1900, and wanted to in 1898.'
+
+- id: p815
+  paragraph: 815
+  before: "...looked said Hush. Caddy whispered, “Is Mother sick.”"
+  starts_with: "Versh set me"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The night of Damuddy''s death, 1898, going up to bed'
+  to: 'The day of the new name, November 1900, saying goodnight to Mother'
+  memory: 'The new name'
+  trigger: 'Is Mother sick'
+  answer: 'I could smell the sickness'
+  trigger_type: smell
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Caddy''s question on the stairs is answered by the smell of another sickroom. The roman words that follow stay in 1900, because there is a fire and Quentin is studying.'
+
+- id: p824
+  paragraph: 824
+  before: "...the firelight. Her rings jumped on Caddy’s back."
+  starts_with: "Mother’s sick, Father"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, saying goodnight to Mother'
+  to: 'The night of Damuddy''s death, 1898, going up to bed'
+  memory: 'Damuddy''s death'
+  trigger: 'quiet while Quentin is studying'
+  answer: 'Where''s Quentin'
+  trigger_type: name
+  confidence: medium
+  last_heard: 'Is Mother sick'
+  heard_again: 'Mother''s sick, Father said'
+  note: 'Father seems to answer what Caddy asked him ten paragraphs earlier. Versh was sent to find Quentin at p598.'
+
+- id: p829
+  paragraph: 829
+  before: "...be quiet now, Jason.” she said. We tiptoed."
+  starts_with: "We could hear"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The night of Damuddy''s death, 1898, going up to bed'
+  to: 'The day of the new name, November 1900, by the library fire'
+  memory: 'The new name'
+  trigger: 'We could hear Mother in her room'
+  answer: 'We could hear the roof'
+  trigger_type: sound
+  confidence: low
+  last_heard: 'Caddy lifted me under the arms'
+  heard_again: 'Caddy lifted me again'
+  note: 'The roof, the fire and the mirror mark the day of the new name. Caddy is still trying to carry him to Mother, as she was at p811.'
+
+- id: p873
+  paragraph: 873
+  before: "...Here, you can look at the cushion, too.”"
+  starts_with: "Jason came in."
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, by the library fire'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: '"Jason." he said'
+  answer: 'Jason came in'
+  trigger_type: name
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'Jason the boy is in trouble with Father, and Jason the man comes home from work.'
+
+- id: p880
+  paragraph: 880
+  before: "...house.” He opened the paper and read it."
+  starts_with: "You can look"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, by the library fire'
+  memory: 'The new name'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'you can look at the cushion, too'
+  heard_again: 'the cushion too'
+  note: 'No clear link in the words just before. Caddy goes on from her own sentence at p872, as if Jason had never come in.'
+
+- id: p881
+  paragraph: 881
+  before: "...hear Jason too, crying loud beyond the wall."
+  starts_with: "Dilsey said, “You come"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, by the library fire'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'We could hear Jason too'
+  answer: 'You come, Jason'
+  trigger_type: name
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Jason the boy is crying beyond the wall, and Dilsey greets Jason the man, who has come home. Her question about letting Benjy alone seems to be for Luster, because he answers it.'
+
+- id: p886
+  paragraph: 886
+  before: "...she said in the hall. “Quentin. Supper ready.”"
+  starts_with: "We could hear"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, by the library fire'
+  memory: 'The new name'
+  trigger: 'Quentin. Supper ready'
+  answer: 'Quentin smelled like rain, too'
+  trigger_type: name
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Dilsey calls Miss Quentin, and the boy who will be her uncle comes in from the rain.'
+
+- id: p894
+  paragraph: 894
+  before: "...care, Quentin said. I wish it wouldn’t rain."
+  starts_with: "Quentin said, “Didn’t"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, by the library fire'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'Quentin said. I wish it wouldn''t rain'
+  answer: 'Quentin said, "Didn''t Dilsey say supper was ready'
+  trigger_type: name
+  confidence: high
+  last_heard:
+  heard_again:
+  note: '"Quentin said" is the same in both times, but here it is Miss Quentin. She has not yet come into the room.'
+
+- id: p910
+  paragraph: 910
+  before: "...not.” Quentin said. Jason read the paper again."
+  starts_with: "I could hear"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, by the library fire'
+  memory: 'The new name'
+  trigger: 'Jason looked at her'
+  answer: 'looked at Quentin'
+  trigger_type: sight
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Jason questions Miss Quentin about the man from the show. Father questions Quentin about a fight, and is kinder.'
+
+- id: p928
+  paragraph: 928
+  before: "...We could hear the fire and the roof."
+  starts_with: "Dilsey said, All"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, by the library fire'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'She say it bout ready'
+  heard_again: 'You all can come on to supper'
+  note: 'No clear link in the words just before. This seems to be the supper Dilsey has been promising in 1928. It could also be supper on the day of the new name.'
+
+- id: p929
+  paragraph: 929
+  before: "...right. You all can come on to supper."
+  starts_with: "Versh smelled like"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, by the library fire'
+  memory: 'The new name'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'We could hear the fire and the roof'
+  heard_again: 'We could hear the fire and the roof'
+  note: 'No clear link in the words just before. The fire and the roof come back in the same sentence as at p927.'
+
+- id: p930
+  paragraph: 930
+  before: "...We could hear the fire and the roof."
+  starts_with: "We could hear"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, by the library fire'
+  to: 'An evening about 1909, when Benjy cries at Caddy'
+  memory: 'Caddy at the door'
+  trigger: 'We could hear the fire and the roof'
+  answer: 'We could hear Caddy walking fast'
+  trigger_type: sound
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'No italics, only one sound after another. The text does not say what has happened to Caddy. The signs are Benjy''s crying and the way Caddy avoids his eyes.'
+
+- id: p937
+  paragraph: 937
+  before: "...I pulled at her dress. Her eyes ran."
+  starts_with: "Versh said, Your"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'An evening about 1909, when Benjy cries at Caddy'
+  to: 'The day of the new name, November 1900, by the library fire'
+  memory: 'The new name'
+  trigger: 'I saw her eyes'
+  answer: 'look him in the eye'
+  trigger_type: sight
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Caddy''s eyes lead to Versh''s story, where a look is enough to change a child.'
+
+- id: p938
+  paragraph: 938
+  before: "...know who et him. Them bluegum chillen did."
+  starts_with: "We were in"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, by the library fire'
+  to: 'An evening about 1909, when Benjy cries at Caddy'
+  memory: 'Caddy at the door'
+  trigger: 'look him in the eye'
+  answer: 'I saw her eyes and I cried'
+  trigger_type: sight
+  confidence: high
+  last_heard: 'I pulled at her dress'
+  heard_again: 'I pulled at her dress'
+  note: 'The eyes lead back again. He pushes her towards the bathroom, where washing took the perfume away at p542.'
+
+- id: p939
+  paragraph: 939
+  before: "...her face and I pushed at her, crying."
+  starts_with: "What are you"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'An evening about 1909, when Benjy cries at Caddy'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'I pushed at her, crying'
+  answer: 'What are you doing to him'
+  trigger_type: sound
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Benjy is crying in both times. Jason thinks that Luster is the cause.'
+
+- id: p944
+  paragraph: 944
+  before: "...I’m going to, Quentin said. Dont you worry."
+  starts_with: "Versh said, “You move"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, by the library fire'
+  memory: 'The new name'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'You know how come your name Benjamin now'
+  heard_again: 'You know how come your name Benjamin now'
+  note: 'No clear link in the words just before. Versh asks again the question he asked at p937.'
+
+- id: p952
+  paragraph: 952
+  before: "...you want Caddy to feed you.” Caddy said."
+  starts_with: "Has he got"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, by the library fire'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'Dont you want Caddy to feed you'
+  answer: 'Why dont you feed him in the kitchen'
+  trigger_type: sound
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Caddy asks to feed him, and Miss Quentin wants him out of her sight. The slipper is on the table.'
+
+- id: p954
+  paragraph: 954
+  before: "...better not come to the table, Jason said."
+  starts_with: "Steam came off"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, at supper'
+  memory: 'The new name'
+  trigger: 'Why dont you feed him in the kitchen'
+  answer: 'Caddy put the spoon into my mouth easy'
+  trigger_type: place
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Miss Quentin wants him fed in the kitchen, and the next words are of Caddy feeding him there.'
+
+- id: p955
+  paragraph: 955
+  before: "...black spot on the inside of the bowl."
+  starts_with: "Now, now, Dilsey"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, at supper'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard:
+  heard_again:
+  note: 'No clear link in the words. The two suppers now change places every few lines.'
+
+- id: p956
+  paragraph: 956
+  before: "...He aint going to bother you no more."
+  starts_with: "It got down"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, at supper'
+  memory: 'The new name'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'There was a black spot on the inside of the bowl'
+  heard_again: 'I couldn''t see the spot'
+  note: 'No link in the words just before. "It" is the food in the bowl, still going down towards the black spot.'
+
+- id: p957
+  paragraph: 957
+  before: "...tonight.” Caddy said. “Look how much he’s eaten.”"
+  starts_with: "Yes he will,"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, at supper'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'He aint going to bother you no more'
+  heard_again: 'Yes he will, Quentin said'
+  note: 'No link in the words just before. Miss Quentin is answering what Dilsey told her at p955.'
+
+- id: p958
+  paragraph: 958
+  before: "...hate this house. I’m going to run away."
+  starts_with: "Roskus said, “It"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, at supper'
+  memory: 'The new name'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: low
+  last_heard:
+  heard_again:
+  note: 'No clear link in the words. Miss Quentin says what she is going to do, and Roskus says what the rain is going to do.'
+
+- id: p959
+  paragraph: 959
+  before: "...Roskus said, “It going to rain all night.”"
+  starts_with: "You’ve been running"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, at supper'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'I''m going to run away'
+  heard_again: 'You''ve been running a long time'
+  note: 'No link in the words just before. Jason is answering Miss Quentin.'
+
+- id: p961
+  paragraph: 961
+  before: "...said. See if I dont, Quentin said."
+  starts_with: "Then I dont"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, at supper'
+  memory: 'The new name'
+  trigger: 'See if I dont'
+  answer: 'Then I dont know what I going to do'
+  trigger_type: sound
+  confidence: medium
+  last_heard: 'It going to rain all night'
+  heard_again: 'Then I dont know what I going to do'
+  note: 'Dilsey is answering Roskus about the rain, but it sounds as if she were answering Miss Quentin.'
+
+- id: p962
+  paragraph: 962
+  before: "...cant scarcely move. Climbing them stairs all evening.”"
+  starts_with: "Oh, I wouldn’t"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, at supper'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'I dont know what I going to do'
+  answer: 'I wouldn''t be surprised at anything you''d do'
+  trigger_type: sound
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Dilsey talks about her bad hip, and Jason''s answer to Miss Quentin seems to be for her.'
+
+- id: p965
+  paragraph: 965
+  before: "...what aint your fault up to you."
+  starts_with: "She sulling again,"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, at supper'
+  memory: 'The new name'
+  trigger: 'Hush your mouth, Jason, Dilsey said'
+  answer: '"Hush your mouth." Dilsey said'
+  trigger_type: sound
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Dilsey says the same words to Jason and to Roskus. "She" sounds like Miss Quentin, but it is Mother.'
+
+- id: p967
+  paragraph: 967
+  before: "...she.” Roskus said. “Hush your mouth.” Dilsey said."
+  starts_with: "Quentin pushed Dilsey"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, at supper'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'put her arm around Quentin'
+  heard_again: 'Quentin pushed Dilsey away'
+  note: 'No clear link in the words just before. Miss Quentin pushes away the arm that Dilsey put round her at p964.'
+
+- id: p968
+  paragraph: 968
+  before: "...water ran into the table. Quentin was running."
+  starts_with: "“Mother’s sick again"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, at supper'
+  memory: 'The new name'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'She sulling again, is she'
+  heard_again: 'Mother''s sick again'
+  note: 'No link in the words just before. Caddy is answering Roskus about Mother.'
+
+- id: p970
+  paragraph: 970
+  before: "...When you going to get done eating, boy.”"
+  starts_with: "Goddamn you, Quentin"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, at supper'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger:
+  answer:
+  trigger_type: unclear
+  confidence: medium
+  last_heard: 'Quentin was running'
+  heard_again: 'We could hear her running on the stairs'
+  note: 'No clear link in the words just before. Miss Quentin is still running, and Benjy is taken to the library.'
+
+- id: p971
+  paragraph: 971
+  before: "...on the stairs. We went to the library."
+  starts_with: "Caddy gave me"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The day of the new name, November 1900, after supper'
+  memory: 'The new name'
+  trigger: 'We went to the library'
+  answer: 'I could look at the cushion and the mirror and the fire'
+  trigger_type: place
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'They go into the library after supper in both times. In the memory Father, Caddy and Jason are there. Mother is sick, and Quentin is studying.'
+
+- id: p981
+  paragraph: 981
+  before: "...and Caddy held me. She smelled like trees."
+  starts_with: "She smelled like"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The day of the new name, November 1900, after supper'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'She smelled like trees'
+  answer: 'She smelled like trees'
+  trigger_type: smell
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'The same sentence twice, as at p551. In 1928 all he has to hold is the slipper, in the dark.'
+
+- id: p983
+  paragraph: 983
+  before: "...toot the first toot and I done gone."
+  starts_with: "We didn’t go"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The night of Damuddy''s death, 1898, in bed'
+  memory: 'Damuddy''s death'
+  trigger: 'Come on here to bed'
+  answer: 'We didn''t go to our room'
+  trigger_type: place
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Luster takes him to bed, and he goes to bed on the night Damuddy dies. The memory goes on from the stairs at p828.'
+
+- id: p993
+  paragraph: 993
+  before: "...want to get whipped.” Dilsey said. Jason hushed."
+  starts_with: "Quentin, Mother said"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The night of Damuddy''s death, 1898, in bed'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'Caddy unbuttoned Jason'
+  answer: 'Get your pants off'
+  trigger_type: touch
+  confidence: low
+  last_heard:
+  heard_again:
+  note: 'Children are being undressed in one time, and Benjy in the other.'
+
+- id: p997
+  paragraph: 997
+  before: "...Luster said. Come on. Get your pants off."
+  starts_with: "Quentin and Versh"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The night of Damuddy''s death, 1898, in bed'
+  memory: 'Damuddy''s death'
+  trigger: 'Quentin, Mother said in the hall'
+  answer: 'Quentin and Versh came in'
+  trigger_type: name
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Mother calls Miss Quentin, and her uncle Quentin, still a boy, comes in with his face turned away.'
+
+- id: p999
+  paragraph: 999
+  before: "...undressed, now. You can go on home, Versh.”"
+  starts_with: "I got undressed"
+  signalled_by: italics
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'The night of Damuddy''s death, 1898, in bed'
+  to: 'April 7, 1928'
+  memory: 'The present'
+  trigger: 'You all get undressed, now'
+  answer: 'I got undressed'
+  trigger_type: sound
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'Dilsey says it to the children, and Benjy does it at thirty-three. What he looks for and cannot find seems to have been lost in the operation at p702.'
+
+- id: p1000
+  paragraph: 1000
+  before: "...get in that bed while my foots behaves."
+  starts_with: "There were two"
+  signalled_by: none
+  page:           # in your own edition, optional
+  is_shift: yes
+  from: 'April 7, 1928'
+  to: 'The night of Damuddy''s death, 1898, in bed'
+  memory: 'Damuddy''s death'
+  trigger: 'You get in that bed'
+  answer: 'There were two beds'
+  trigger_type: place
+  confidence: high
+  last_heard:
+  heard_again:
+  note: 'This is the last leap. Miss Quentin has just climbed down a tree. Caddy climbed one too, in drawers already muddy from the branch, and Dilsey is taking them off. The section ends here, and never comes back to 1928.'

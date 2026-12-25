@@ -94,6 +94,21 @@ test('neighbouring stretches of one memory interrupt as one, counting a shared p
   expect(step.cutOffBy.shift.id).toBe('c')
 })
 
+test('a memory that interrupts more than once is named once, and unnamed times stay apart', () => {
+  const stretches = findStretches(paragraphs, [
+    leap('a', 1, 4, 'today', 'winter', 'The step'),
+    leap('b', 2, 0, 'winter', 'dusk'),
+    leap('c', 2, 17, 'dusk', 'winter', 'The step'),
+    leap('d', 3, 0, 'winter', 'spring'),
+    leap('e', 4, 0, 'spring', 'today', 'The present'),
+  ])
+  expect(followMemory(stretches, 'The present').stretches[1].interruptions).toEqual([
+    { memory: 'The step', paragraphs: 2 },
+    { memory: null, paragraphs: 1 },
+    { memory: null, paragraphs: 1 },
+  ])
+})
+
 test('only an article changes case inside a sentence', () => {
   expect(['The letter', "Ada's garden", null].map(nameInSentence)).toEqual([
     'the letter',

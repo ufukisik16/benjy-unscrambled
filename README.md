@@ -40,7 +40,7 @@ Select a mark to see the words that link the two moments, the two times and the 
 
 Each memory is cut into stretches, and other times lie between them. To read one memory alone, choose it in the list on the title page, or select a mark and choose "Follow". The page then shows only that memory's stretches, in Faulkner's order.
 
-- Between two stretches, a short note says what cut in, for how many paragraphs, and which words return.
+- Between two stretches, a short note says what cut in, for how many paragraphs in all, and which words return.
 - Previous and Next go only to the shifts into that memory.
 - "Return to the whole passage", or Escape when nothing is open beside the text, brings back the full text at the same place.
 
